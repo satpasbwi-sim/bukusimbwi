@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="versi-buku" content="202611120100">
+<meta name="versi-buku" content="202611252049">
 <!-- Pengaman: halaman hanya boleh memuat/mengirim data ke sumber yang tercantum di sini -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://satpasbwi.goatcounter.com; connect-src 'self' https://satpasbwi.goatcounter.com https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.googleusercontent.com; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>Buku Digital SIM Banyuwangi</title>
@@ -880,7 +880,7 @@ svg.route path{fill:none;stroke:#f2b705;stroke-width:5;stroke-linecap:round;stro
 .calbtn{display:flex;flex-wrap:wrap;gap:8px}
 .calbtn a.btn{text-decoration:none}
 .calbtn .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;flex:1 1 220px}
-.simw-mini .linkbtn{background:none;border:0;padding:0;color:var(--brand);font-weight:700;text-decoration:underline;cursor:pointer;font-size:inherit}
+.linkbtn,.simw-mini .linkbtn{background:none;border:0;padding:0;color:var(--brand);font-weight:700;text-decoration:underline;cursor:pointer;font-size:inherit}
 .simx{position:fixed;inset:0;z-index:80;background:rgba(3,10,25,.7);display:none;padding:10px}
 .simx.on{display:block}
 html.simx-lock,html.simx-lock body{overflow:hidden}
@@ -1016,6 +1016,54 @@ mark.hl{background:#ffe066;color:#1b1400;border-radius:3px;padding:0 2px}
   .alurctl{display:grid;grid-template-columns:1fr 1fr}
   .alurctl #alurPlay{grid-column:1/-1}
 }
+/* Kartu Komunikasi Tanpa Suara (Teman Tuli & Wicara) */
+.kom-drawer-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:1.5px solid var(--brand);background:var(--brand-soft);color:var(--ink);border-radius:12px;padding:7px 12px;font:inherit;font-size:.82rem;font-weight:700;text-align:left}
+.kom-drawer-btn small{font-weight:500;color:var(--muted)}
+.kom-drawer-btn:hover{border-color:var(--accent)}
+.kom-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.kom-tabs button{border:0;background:transparent;color:var(--ink);border-radius:9px;padding:9px 8px;font-weight:700;font-size:.88rem;line-height:1.25}
+.kom-tabs button[aria-selected="true"]{background:var(--brand);color:var(--brand-ink)}
+.kom-cat{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.kom-cat button{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:99px;padding:5px 12px;font-size:.8rem;font-weight:600}
+.kom-cat button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.kom-list{display:grid;gap:8px}
+.kom-item{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.kom-item:hover{border-color:var(--brand);background:var(--brand-soft)}
+.kom-item .ic{font-size:1.35rem;line-height:1.2;flex:none}
+.kom-item b{display:block;font-size:.98rem;line-height:1.4}
+.kom-item small{display:block;color:var(--muted);font-size:.76rem;margin-top:3px}
+.kom-stage{background:var(--brand-deep);color:#fff;border:2px solid var(--accent);border-radius:16px;padding:clamp(20px,5vw,32px) clamp(16px,4vw,26px);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.kom-stage[data-flip="1"] .kom-bigtext{transform:rotate(180deg)}
+.kom-bigtext{font-size:var(--kom-kfs,28px);font-weight:800;line-height:1.3;word-break:break-word;transition:transform .2s}
+.kom-bigtag{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:var(--accent);color:#1d1600}
+.kom-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.kom-bar .btn{flex:1 1 auto;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.kom-bar .sz{flex:0 0 auto;min-width:44px;padding:8px 10px}
+.kom-bar .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#1d1600}
+.kom-role{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.kom-role button{padding:10px 8px;border-radius:12px;border:2px solid var(--line);background:var(--surface-2);color:var(--ink);font-weight:800;font-size:.9rem;line-height:1.25}
+.kom-role button[aria-pressed="true"][data-role="pemohon"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.kom-role button[aria-pressed="true"][data-role="petugas"]{background:var(--accent);border-color:var(--accent);color:#1d1600}
+.kom-auto{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);margin:0 0 10px;cursor:pointer}
+.kom-auto input{width:17px;height:17px;accent-color:var(--brand)}
+.kom-log{min-height:180px;max-height:38vh;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.kom-empty{margin:auto;text-align:center;color:var(--muted);font-size:.88rem;max-width:34ch}
+.kom-msg{max-width:90%;border-radius:14px;padding:10px 14px;text-align:left;border:1.5px solid transparent;color:inherit;cursor:pointer}
+.kom-msg.pemohon{align-self:flex-end;background:var(--brand);color:var(--brand-ink)}
+.kom-msg.petugas{align-self:flex-start;background:var(--surface);color:var(--ink);border-color:var(--accent)}
+.kom-msg small{display:block;font-size:.72rem;font-weight:700;opacity:.85;margin-bottom:3px}
+.kom-msg span{display:block;font-size:var(--kom-dfs,22px);font-weight:700;line-height:1.35;word-break:break-word}
+.kom-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.kom-chips button{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:99px;padding:6px 11px;font-size:.82rem;font-weight:600;text-align:left}
+.kom-chips button:hover{border-color:var(--brand);background:var(--brand-soft)}
+.kom-form{display:flex;gap:8px;align-items:stretch}
+.kom-form textarea{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:1.05rem;line-height:1.35;resize:vertical}
+.kom-form .btn{flex:none;min-width:86px;padding:10px 14px}
+:root[data-kontras] .kom-stage{background:#000;color:#fff;border:3px solid #ffd400}
+:root[data-kontras] .kom-msg.pemohon{background:#002a80;color:#fff;border-color:#fff}
+:root[data-kontras] .kom-msg.petugas{background:#fff;color:#000;border:2px solid #000}
+:root[data-kontras][data-theme="dark"] .kom-msg.petugas{background:#000;color:#fff;border-color:#ffd400}
+@media (max-width:460px){.kom-tabs button{font-size:.8rem;padding:8px 6px}.kom-form{flex-direction:column}.kom-form .btn{width:100%}}
 </style>
 <script>
 /* Pastikan pembaca selalu mendapat versi buku terbaru.
@@ -1094,6 +1142,12 @@ mark.hl{background:#ffe066;color:#1b1400;border-radius:3px;padding:0 2px}
     </div>
   </div>
 </div>
+<div class="wiz" id="komDlg" role="dialog" aria-modal="true" aria-labelledby="komT">
+  <div class="box">
+    <div class="hd"><h2 id="komT"><span aria-hidden="true">💬</span> Kartu Komunikasi Tanpa Suara</h2><button class="x" id="komX" aria-label="Tutup">✕</button></div>
+    <div class="bd" id="komBody"></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <div class="scrim" id="scrim"></div>
@@ -1102,6 +1156,7 @@ mark.hl{background:#ffe066;color:#1b1400;border-radius:3px;padding:0 2px}
   <div class="tampil" role="group" aria-label="Tampilan baca">
     <button type="button" class="inti-sw" id="swDis" role="switch" aria-checked="false" title="Huruf Lexend, jarak huruf & baris lebih lega, latar krem"><span><span aria-hidden="true">🔤</span> Huruf mudah dibaca <small>(disleksia)</small></span><i aria-hidden="true"></i></button>
     <button type="button" class="inti-sw" id="swKon" role="switch" aria-checked="false" title="Warna hitam-putih tegas, garis tepi tebal, tautan bergaris bawah"><span><span aria-hidden="true">🌓</span> Kontras tinggi <small>(penglihatan kurang)</small></span><i aria-hidden="true"></i></button>
+    <button type="button" class="kom-drawer-btn" data-kom><span><span aria-hidden="true">💬</span> Komunikasi Tanpa Suara <small>(Teman Tuli)</small></span><span aria-hidden="true">→</span></button>
   </div>
   <div class="search"><input type="text" id="q" placeholder="Cari topik… (mis. tarif, psikologi, poin)" autocomplete="off"></div>
   <div class="sres toc" id="sres" hidden></div>
@@ -1135,6 +1190,7 @@ mark.hl{background:#ffe066;color:#1b1400;border-radius:3px;padding:0 2px}
         <span class="st" id="asliSt" role="status" hidden></span>
         <button type="button" class="baru-btn noprint" data-baru>✨ Apa yang baru?<i class="dot" hidden></i></button>
         <button type="button" class="baru-btn noprint" data-paspor>🛂 Paspor Pengendara <span data-paspor-n>0/8</span></button>
+        <button type="button" class="baru-btn noprint" data-kom>💬 Komunikasi Tanpa Suara</button>
       </div>
       <script>
       (function () {
@@ -1173,6 +1229,7 @@ mark.hl{background:#ffe066;color:#1b1400;border-radius:3px;padding:0 2px}
     <button type="button" class="wizcta toc noprint" data-wiz><span class="ic" aria-hidden="true">🧭</span><span><b>Bingung mulai dari mana?</b><small>Cek SIM apa yang Anda butuhkan: syarat, biaya & tempat mengurusnya</small></span><span aria-hidden="true">→</span></button>
     <button type="button" class="wizcta toc noprint" data-baru><span class="ic" aria-hidden="true">✨</span><span><b>Apa yang baru?</b><small>Fitur &amp; halaman yang baru ditambahkan ke buku ini</small></span><i class="dot" hidden></i><span aria-hidden="true">→</span></button>
     <button type="button" class="wizcta toc noprint" data-paspor><span class="ic" aria-hidden="true">🛂</span><span><b>Paspor Pengendara · <span data-paspor-n>0/8</span> stempel</b><small>Lulus kuis &amp; simulasi, kumpulkan stempel khas Banyuwangi, naikkan Kartu Pengendara Bijak ke Perunggu, Perak, Emas</small></span><span aria-hidden="true">→</span></button>
+    <button type="button" class="wizcta toc noprint" data-kom><span class="ic" aria-hidden="true">💬</span><span><b>Kartu Komunikasi Tanpa Suara</b><small>Untuk Teman Tuli/Wicara: kartu kalimat siap tunjuk berukuran besar &amp; papan ketik dialog bolak-balik dengan petugas</small></span><span aria-hidden="true">→</span></button>
     <div id="tocPage"></div>
     <div class="note"><b>Cara menggunakan buku ini</b>
       <ul>
@@ -2616,6 +2673,7 @@ mark.hl{background:#ffe066;color:#1b1400;border-radius:3px;padding:0 2px}
       <p class="small" style="margin:8px 0 4px"><b>Perlu diingat</b></p>
       <ul class="clean small">
         <li>Belum lulus? Ada <b>coaching clinic gratis</b>, ujian ulang paling banyak 2 kali dalam 14 hari kerja.</li>
+        <li>Ada <button type="button" class="linkbtn" data-kom>Kartu Komunikasi Tanpa Suara</button> (kalimat besar &amp; papan ketik dialog) untuk Teman Tuli/Wicara.</li>
         <li>WhatsApp khusus: <b>0852-3390-0100</b>.</li>
       </ul>
     </div>
@@ -2628,6 +2686,15 @@ mark.hl{background:#ffe066;color:#1b1400;border-radius:3px;padding:0 2px}
       <div class="card brand stat"><b>51</b><span>SIM D &amp; DI terbit sejak SIBABA (2024 – Okt 2026)</span></div>
       <div class="card brand stat"><b>100%</b><span>Kepuasan “Sangat Puas”</span></div>
       <div class="card brand stat"><b>−80%</b><span>Hemat biaya transportasi pemohon</span></div>
+    </div>
+
+    <div class="widget noprint" id="komWidget"><span class="wt">Interaktif</span>
+      <h4>💬 Kartu Komunikasi Tanpa Suara (Teman Tuli &amp; Wicara)</h4>
+      <p class="small">Alat bantu komunikasi langsung di layar HP bersama petugas Satpas — tanpa perlu bersuara. Pilih <b>kartu kalimat berukuran besar</b> siap tunjuk, atau pakai <b>papan ketik dialog cepat</b> untuk mengetik pesan bolak-balik di satu layar.</p>
+      <div class="hasil-act">
+        <button type="button" class="btn" data-kom="kartu">🪧 Kartu Kalimat Siap Tunjuk</button>
+        <button type="button" class="btn alt" data-kom="dialog">⌨️ Papan Ketik Dialog Cepat</button>
+      </div>
     </div>
 
     <h3>SIM D dan SIM DI</h3>
@@ -3965,6 +4032,9 @@ renderCk();
    Titik merah tampil sampai pengunjung membuka daftar ini setelah ada catatan dengan tanggal baru. */
 (function(){
   const BARU = [
+    {tgl: '2026-11-25', item: [
+      {ic: '💬', j: 'Kartu Komunikasi Tanpa Suara', d: 'Alat bantu bagi Teman Tuli, disabilitas rungu-wicara, dan petugas Satpas: kartu kalimat besar siap tunjuk serta papan ketik dialog bolak-balik di satu layar HP (juga ada di B.18 SIBABA).', kom: 1, l: 'Buka alat komunikasi'}
+    ]},
     {tgl: '2026-10-31', item: [
       {ic: '🛂', j: 'Stempel ke-8: G-Land Plengkung', d: 'Paspor Pengendara kini punya 8 stempel. Selesaikan panduan Pertolongan Pertama di Jalan (C.7) untuk mendapat stempel ombak G-Land Plengkung. Tingkat Emas sekarang 8 stempel.', l: 'Lihat paspor'}
     ]},
@@ -4011,7 +4081,7 @@ renderCk();
   function buka(){
     from = document.activeElement;
     body.innerHTML = BARU.map((g, i) => `<h3 class="baru-tgl">${tgl(g.tgl)}${i ? '' : '<span class="chip">Terbaru</span>'}</h3>` + g.item.map(o => `<div class="baru-it"><span class="ic" aria-hidden="true">${o.ic}</span><div><b>${o.j}</b><p>${o.d}</p>${
-      o.go ? `<a href="#${o.go}" data-go="${o.go}">${o.l} →</a>` : o.ic === '🛂' ? `<a href="#" data-paspor>${o.l} →</a>` : o.wiz ? `<a href="#" data-wiz>${o.l} →</a>` : o.bus ? `<a href="#B.16" data-go="b13">${o.l} →</a>` : ''}</div></div>`).join('')).join('')
+      o.go ? `<a href="#${o.go}" data-go="${o.go}">${o.l} →</a>` : o.ic === '🛂' ? `<a href="#" data-paspor>${o.l} →</a>` : o.wiz ? `<a href="#" data-wiz>${o.l} →</a>` : o.kom ? `<a href="#" data-kom>${o.l} →</a>` : o.bus ? `<a href="#B.16" data-go="b13">${o.l} →</a>` : ''}</div></div>`).join('')).join('')
       + '<p class="small muted" style="margin:14px 0 0">Punya usulan fitur? Sampaikan lewat <a href="#b10" data-go="b10">saluran pengaduan resmi (B.5)</a>.</p>';
     dlg.classList.add('on'); $('#baruX').focus();
     store.set(KUNCI, terbaru); titik();
@@ -4020,7 +4090,7 @@ renderCk();
   function tutup(){ dlg.classList.remove('on'); if (from && from.focus) from.focus(); }
   document.addEventListener('click', e => { if (e.target.closest('[data-baru]')) { e.preventDefault(); buka(); } });
   $('#baruX').onclick = tutup;
-  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-go],[data-wiz],[data-paspor]')) tutup(); });
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-go],[data-wiz],[data-paspor],[data-kom]')) tutup(); });
   dlg.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); tutup(); } });
   titik();
 })();
@@ -5062,7 +5132,8 @@ const SYN = {
   biaya:['tarif','pnbp'], tarif:['biaya','pnbp'], pnbp:['tarif','biaya'], harga:['tarif','biaya'],
   perpanjang:['perpanjangan'], perpanjangan:['perpanjang'], hilang:['kehilangan'], kehilangan:['hilang'],
   jam:['jadwal','operasional'], jadwal:['jam'], buka:['jadwal','jam'], syarat:['persyaratan'], persyaratan:['syarat'],
-  online:['sinar','daring'], keliling:['jempol','simling'], disabilitas:['sibaba','difabel'], difabel:['disabilitas'],
+  online:['sinar','daring'], keliling:['jempol','simling'], disabilitas:['sibaba','difabel','tuli','rungu','wicara'], difabel:['disabilitas','sibaba'],
+  tuli:['sibaba','disabilitas','rungu','isyarat'], rungu:['sibaba','disabilitas','tuli','isyarat'], wicara:['sibaba','disabilitas','tuli'], isyarat:['sibaba','tuli','rungu'], bisindo:['sibaba','isyarat','tuli'], komunikasi:['sibaba','tuli','pengaduan'],
   psikologi:['e-ppsi','psikolog'], kesehatan:['e-rikkes','dokter'], lampu:['apill'], apill:['lampu']
 };
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -6680,6 +6751,154 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   const segarkan = () => { if (terakhir) render(...terakhir); };
   setInterval(segarkan, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) segarkan(); });
+})();
+
+/* ---------------- Kartu Komunikasi Tanpa Suara (Teman Tuli / Rungu-Wicara & Petugas) ---------------- */
+(function(){
+  const dlg = document.getElementById('komDlg'), body = document.getElementById('komBody');
+  if (!dlg || !body) return;
+  const store = {
+    get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+    set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const KARTU = [
+    ['awal', '🤟', 'Saya Teman Tuli / disabilitas rungu-wicara, mohon bantuan petugas pendamping / Juru Bahasa Isyarat.'],
+    ['awal', '🪪', 'Saya ingin membuat / memperpanjang SIM.'],
+    ['awal', '✍️', 'Mohon arahan ditulis atau diketik di layar HP ini.'],
+    ['awal', '👂', 'Saya memakai alat bantu dengar. Mohon berbicara berhadapan, pelan, dan jelas.'],
+    ['loket', '🔔', 'Mohon nomor antrean saya dipanggil lewat isyarat atau tulisan karena saya tidak mendengar suara.'],
+    ['loket', '📍', 'Di mana loket pendaftaran, foto, tes kesehatan/psikologi, atau ruang tunggu prioritas?'],
+    ['loket', '🩺', 'Saya sudah selesai tes kesehatan (E-RIKKES) dan psikologi (E-PPSI). Bagaimana langkah berikutnya?'],
+    ['loket', '💻', 'Saya ingin ujian teori (perlu teks / Juru Bahasa Isyarat) atau latihan gratis LUPIS.'],
+    ['loket', '♿', 'Saya penyandang disabilitas; saya membawa kendaraan modifikasi sendiri / mohon dibantu kendaraan Satpas.']
+  ];
+  const CAT = [['semua', 'Semua'], ['awal', 'Awal & Bantuan'], ['loket', 'Loket & Ujian']];
+  const CEPAT = {
+    pemohon: ['Ya / Setuju', 'Tidak', 'Mohon diulang pelan', 'Saya buat SIM baru', 'Saya perpanjang SIM', 'Terima kasih 🙏'],
+    petugas: ['Silakan duduk di kursi prioritas', 'Mohon serahkan e-KTP & berkas', 'Silakan tunggu sebentar', 'Silakan menuju loket berikutnya', 'Proses sudah selesai, terima kasih']
+  };
+  let tab = 'kartu', cat = 'semua', zoom = null, flip = false;
+  let kfs = store.get('sim-kom-kfs', 28), dfs = store.get('sim-kom-dfs', 22);
+  let role = 'pemohon', autoSwitch = true, msgs = [], draft = '', from = null;
+  const gc = (a, l) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: 'komunikasi-tanpa-suara/' + a, title: l || 'Kartu Komunikasi Tanpa Suara', event: true}); } catch(e){} };
+
+  function render(){
+    dlg.style.setProperty('--kom-kfs', kfs + 'px');
+    dlg.style.setProperty('--kom-dfs', dfs + 'px');
+    const tabs = `<div class="kom-tabs" role="tablist" aria-label="Mode komunikasi">
+      <button type="button" role="tab" aria-selected="${tab === 'kartu'}" data-ktab="kartu">🪧 Kartu Siap Tunjuk</button>
+      <button type="button" role="tab" aria-selected="${tab === 'dialog'}" data-ktab="dialog">⌨️ Papan Ketik Dialog</button>
+    </div>`;
+
+    if (zoom) {
+      const balikLabel = zoom.dari === 'dialog' ? '← Kembali ke dialog' : '← Daftar kartu';
+      body.innerHTML = `${tabs}
+        <div class="kom-stage" data-flip="${flip ? '1' : '0'}" aria-live="polite">
+          <span class="kom-bigtag">${esc(zoom.tag)}</span>
+          <div class="kom-bigtext">${esc(zoom.teks)}</div>
+        </div>
+        <div class="kom-bar">
+          <button type="button" class="btn ghost" data-kback>${balikLabel}</button>
+          <button type="button" class="btn ghost sz" data-kfs="-3" aria-label="Perkecil teks kartu">A−</button>
+          <button type="button" class="btn ghost sz" data-kfs="3" aria-label="Perbesar teks kartu">A+</button>
+          <button type="button" class="btn ghost" data-kflip aria-pressed="${flip}">🔄 Hadap petugas</button>
+          ${zoom.dari === 'kartu' ? '<button type="button" class="btn" data-ktab="dialog">⌨️ Balas di Papan Dialog</button>' : ''}
+        </div>
+        <p class="small muted" style="margin:10px 0 0">Tip: ketuk <b>🔄 Hadap petugas</b> bila HP diletakkan mendatar di meja loket agar petugas mudah membaca dari seberang.</p>`;
+      return;
+    }
+
+    if (tab === 'kartu') {
+      const list = KARTU.filter(x => cat === 'semua' || x[0] === cat);
+      body.innerHTML = `${tabs}
+        <p class="small muted" style="margin:0 0 10px">Ketuk kalimat di bawah untuk menampilkannya dengan <b>huruf sangat besar</b> di layar HP.</p>
+        <div class="kom-cat" role="group" aria-label="Saring kategori kalimat">${CAT.map(([k, n]) => `<button type="button" data-kcat="${k}" aria-pressed="${cat === k}">${n}</button>`).join('')}</div>
+        <div class="kom-list">${list.map(([c, ic, t]) => `<button type="button" class="kom-item" data-kpick="${esc(t)}" data-ktag="${c === 'awal' ? 'Tunjukkan ke petugas' : 'Di loket / ujian'}"><span class="ic" aria-hidden="true">${ic}</span><span><b>${esc(t)}</b><small>Ketuk untuk tampilkan besar →</small></span></button>`).join('')}</div>`;
+      return;
+    }
+
+    const logHtml = msgs.length
+      ? msgs.map((m, i) => `<button type="button" class="kom-msg ${m.r}" data-kzoom="${i}" title="Ketuk untuk perbesar pesan ini"><small>${m.r === 'pemohon' ? '🙋 Pemohon' : '👮 Petugas Satpas'} · ketuk untuk perbesar</small><span>${esc(m.t)}</span></button>`).join('')
+      : '<p class="kom-empty">Belum ada pesan. Pilih peran di atas, lalu ketik pesan atau ketuk kalimat cepat di bawah.</p>';
+    body.innerHTML = `${tabs}
+      <div class="kom-role" role="group" aria-label="Pilih yang sedang mengetik">
+        <button type="button" data-role="pemohon" aria-pressed="${role === 'pemohon'}">🙋 Saya (Pemohon)</button>
+        <button type="button" data-role="petugas" aria-pressed="${role === 'petugas'}">👮 Petugas Satpas</button>
+      </div>
+      <label class="kom-auto"><input type="checkbox" id="komAuto" ${autoSwitch ? 'checked' : ''}> Ganti giliran otomatis setelah mengirim pesan</label>
+      <div class="kom-log" id="komLog" aria-live="polite">${logHtml}</div>
+      <div class="kom-chips" aria-label="Kalimat cepat">${CEPAT[role].map(s => `<button type="button" data-kquick="${esc(s)}">+ ${esc(s)}</button>`).join('')}</div>
+      <form class="kom-form" id="komForm">
+        <label class="sr" for="komInp">Tulis pesan untuk ${role === 'pemohon' ? 'petugas' : 'pemohon'}</label>
+        <textarea id="komInp" rows="2" maxlength="300" placeholder="${role === 'pemohon' ? 'Ketik pesan pemohon di sini…' : 'Ketik jawaban petugas di sini…'}">${esc(draft)}</textarea>
+        <button type="submit" class="btn">Kirim →</button>
+      </form>
+      <div class="kom-bar">
+        <button type="button" class="btn ghost sz" data-dfs="-2" aria-label="Perkecil teks dialog">A−</button>
+        <button type="button" class="btn ghost sz" data-dfs="2" aria-label="Perbesar teks dialog">A+</button>
+        <button type="button" class="btn ghost" data-klast ${msgs.length ? '' : 'disabled'}>🔍 Perbesar pesan terakhir</button>
+        <button type="button" class="btn ghost" data-kclear ${msgs.length ? '' : 'disabled'}>🗑️ Hapus</button>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">🔒 Pesan hanya tampil sementara di layar HP ini, tidak dikirim ke internet dan tidak disimpan.</p>`;
+    const log = document.getElementById('komLog');
+    if (log) log.scrollTop = log.scrollHeight;
+  }
+
+  function sendMsg(text){
+    const t = String(text || '').trim(); if (!t) return;
+    msgs.push({r: role, t});
+    draft = '';
+    if (autoSwitch) role = role === 'pemohon' ? 'petugas' : 'pemohon';
+    render();
+    const inp = document.getElementById('komInp'); if (inp) inp.focus();
+    gc('kirim-dialog', 'Kartu Komunikasi Tanpa Suara');
+  }
+
+  function buka(mode){
+    const d = document.getElementById('drawer'), s = document.getElementById('scrim');
+    if (d && d.classList.contains('on')) { d.classList.remove('on'); if (s) s.classList.remove('on'); const bt = document.getElementById('btnToc'); if (bt) bt.setAttribute('aria-expanded', 'false'); }
+    from = document.activeElement;
+    if (mode === 'dialog' || mode === 'kartu') tab = mode;
+    zoom = null; flip = false;
+    dlg.classList.add('on');
+    render();
+    document.getElementById('komX').focus();
+    gc('buka/' + tab, 'Kartu Komunikasi Tanpa Suara');
+  }
+  function tutup(){ dlg.classList.remove('on'); zoom = null; if (from && from.focus) from.focus(); }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-kom]');
+    if (!b) return;
+    e.preventDefault();
+    buka(b.dataset.kom || 'kartu');
+  });
+  document.getElementById('komX').onclick = tutup;
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg) return tutup();
+    const t = e.target;
+    const tb = t.closest('[data-ktab]'); if (tb) { tab = tb.dataset.ktab; zoom = null; flip = false; render(); if (tab === 'dialog') { const i = document.getElementById('komInp'); if (i) i.focus(); } return; }
+    const ct = t.closest('[data-kcat]'); if (ct) { cat = ct.dataset.kcat; render(); return; }
+    const pk = t.closest('[data-kpick]'); if (pk) { zoom = {teks: pk.dataset.kpick, tag: pk.dataset.ktag, dari: 'kartu'}; flip = false; render(); gc('tampil-kartu', 'Kartu Komunikasi Tanpa Suara'); return; }
+    if (t.closest('[data-kback]')) { zoom = null; flip = false; render(); return; }
+    if (t.closest('[data-kflip]')) { flip = !flip; render(); return; }
+    const kf = t.closest('[data-kfs]'); if (kf) { kfs = Math.max(20, Math.min(44, kfs + +kf.dataset.kfs)); store.set('sim-kom-kfs', kfs); render(); return; }
+    const df = t.closest('[data-dfs]'); if (df) { dfs = Math.max(16, Math.min(34, dfs + +df.dataset.dfs)); store.set('sim-kom-dfs', dfs); render(); return; }
+    const rl = t.closest('[data-role]'); if (rl) { role = rl.dataset.role; render(); const i = document.getElementById('komInp'); if (i) i.focus(); return; }
+    const qq = t.closest('[data-kquick]'); if (qq) { sendMsg(qq.dataset.kquick); return; }
+    const zm = t.closest('[data-kzoom]'); if (zm) { const m = msgs[+zm.dataset.kzoom]; if (m) { zoom = {teks: m.t, tag: m.r === 'pemohon' ? '🙋 Pesan Pemohon' : '👮 Pesan Petugas Satpas', dari: 'dialog'}; flip = false; render(); } return; }
+    if (t.closest('[data-klast]') && msgs.length) { const m = msgs[msgs.length - 1]; zoom = {teks: m.t, tag: m.r === 'pemohon' ? '🙋 Pesan Pemohon' : '👮 Pesan Petugas Satpas', dari: 'dialog'}; flip = false; render(); return; }
+    if (t.closest('[data-kclear]')) { msgs = []; draft = ''; render(); const i = document.getElementById('komInp'); if (i) i.focus(); return; }
+  });
+  dlg.addEventListener('input', e => { if (e.target.id === 'komInp') draft = e.target.value; });
+  dlg.addEventListener('change', e => { if (e.target.id === 'komAuto') autoSwitch = e.target.checked; });
+  dlg.addEventListener('submit', e => { if (e.target.id === 'komForm') { e.preventDefault(); sendMsg(draft); } });
+  dlg.addEventListener('keydown', e => {
+    e.stopPropagation();
+    if (e.key === 'Escape') { if (zoom) { zoom = null; flip = false; render(); } else tutup(); }
+    else if (e.target.id === 'komInp' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(draft); }
+  });
 })();
 </script>
 </body>
