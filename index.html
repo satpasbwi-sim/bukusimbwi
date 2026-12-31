@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="versi-buku" content="202612311846">
+<meta name="versi-buku" content="202612312011">
 <!-- Pengaman: halaman hanya boleh memuat/mengirim data ke sumber yang tercantum di sini -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://satpasbwi.goatcounter.com; connect-src 'self' https://satpasbwi.goatcounter.com https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.googleusercontent.com; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>Buku Digital SIM Banyuwangi</title>
@@ -25,11 +25,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1622" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="192x192" href="img/ikon-v2-192.png">
+<link rel="icon" type="image/png" sizes="48x48" href="img/ikon-v2-48.png">
 <link rel="apple-touch-icon" href="img/ikon-v2-apple-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Buku SIM BWI">
-<link rel="preload" as="image" href="img/logo-buku-sim.webp" type="image/webp">
+<link rel="preload" as="image" href="img/sampul-latar.webp" type="image/webp" fetchpriority="high">
 <!--/pwa-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -181,6 +181,9 @@ main{max-width:1000px;margin:0 auto;padding:18px 28px 148px;overflow-x:clip}
 @keyframes inR{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 @keyframes inL{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.page.active,.page.active.back{animation:none}}
+/* sampul sudah tampil sebelum skrip siap; disembunyikan bila buku dibuka lewat tautan halaman lain */
+.page.active.awal{animation:none}
+html.tuju .page.awal{display:none}
 .pbody{padding:26px 0 36px}
 .ph{padding:26px 0 0;position:relative}
 .ph .code{display:inline-block;background:var(--rambu);color:#fff;border:1.5px solid #fff;box-shadow:0 0 0 2px var(--rambu);border-radius:6px;font-family:var(--font-display);font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;font-size:1.08rem;padding:4px 11px;margin-left:2px}
@@ -1178,19 +1181,29 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 }
 </style>
 <script>
-/* Pastikan pembaca selalu mendapat versi buku terbaru.
-   GitHub Pages mengizinkan browser menyimpan halaman 10 menit. Yang dicek hanya versi.txt (< 1 KB,
-   dibuat oleh alat/buat_versi_offline.py); bila berbeda dengan yang sedang tampil, salinan halaman
-   di browser diperbarui lalu halaman dimuat ulang sekali. */
+if (location.hash.length > 1 && !/^#sampul$/i.test(location.hash)) document.documentElement.classList.add('tuju');
+/* Pastikan pembaca selalu mendapat versi buku terbaru, tanpa menunggu internet saat membuka.
+   Buku langsung tampil dari salinan di HP (lihat sw.js). Sementara itu versi.txt (< 1 KB, dibuat oleh
+   alat/buat_versi_offline.py) dicek; bila berbeda, salinan diperbarui di latar belakang. Halaman dimuat
+   ulang hanya bila pembaca belum menyentuh apa pun; bila sudah, versi baru tampil saat buku dibuka lagi. */
 (function () {
   if (!/^https?:$/.test(location.protocol) || !window.fetch) return;
   const kini = (document.querySelector('meta[name="versi-buku"]') || {}).content;
+  let disentuh = false;
+  ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (n) { addEventListener(n, function () { disentuh = true; }, { capture: true, passive: true }); });
   addEventListener('load', function () {
     fetch('versi.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
       const server = (t.match(/^\d{12}$/m) || [])[0];
       if (!server || server === kini) return;
-      try { if (sessionStorage.getItem('versi-dimuat') === server) return; sessionStorage.setItem('versi-dimuat', server); } catch (e) { return; }
-      return fetch(location.pathname, { cache: 'reload' }).then(function () { location.reload(); });
+      try { if (sessionStorage.getItem('versi-dimuat') === server) return; } catch (e) { return; }
+      return fetch(location.pathname, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
+        if (h.indexOf('name="versi-buku" content="' + server + '"') < 0) return; // server belum selesai memperbarui
+        sessionStorage.setItem('versi-dimuat', server);
+        if (!disentuh) return location.reload();
+        const el = document.getElementById('toast');
+        el.textContent = 'Versi terbaru sudah siap dan tampil saat buku dibuka lagi.';
+        el.classList.add('on'); setTimeout(function () { el.classList.remove('on'); }, 5000);
+      });
     }).catch(function () {});
   });
 })();
@@ -1281,12 +1294,12 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 <main id="book">
 
 <!-- ================= COVER ================= -->
-<section class="page" data-id="sampul" data-title="Sampul">
+<section class="page active awal" data-id="sampul" data-title="Sampul">
   <div class="cover">
     <div class="ct">
       <div class="cov-txt">
         <div class="cov-id">
-          <img class="covlogo" src="img/logo-buku-sim.webp" fetchpriority="high" alt="Logo Buku Digital Interaktif Layanan SIM Satpas Polresta Banyuwangi" width="520" height="520">
+          <img class="covlogo" src="img/logo-buku-sim-240.webp" alt="Logo Buku Digital Interaktif Layanan SIM Satpas Polresta Banyuwangi" width="240" height="240">
           <p class="sapa" id="sapa" aria-live="polite"><span id="sapaT">Selamat datang, Dulur Banyuwangi</span><small id="sapaK">Tetap tertib berlalu lintas</small></p>
         </div>
         <h2>Layanan Penerbitan SIM <small>Satpas Polresta Banyuwangi</small></h2>
@@ -1297,7 +1310,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
           <button type="button" class="btn ghost" data-go="kata-pengantar">Mulai Membaca</button>
         </div>
       </div>
-      <figure class="cov-foto"><img src="img/sampul-latar.webp" alt="Gedung Satpas Polresta Banyuwangi tampak depan" width="768" height="534"><a href="#C.2" data-go="c1-1" class="sapa-st" id="sapaSt" hidden></a></figure>
+      <figure class="cov-foto"><img src="img/sampul-latar.webp" fetchpriority="high" alt="Gedung Satpas Polresta Banyuwangi tampak depan" width="768" height="534"><a href="#C.2" data-go="c1-1" class="sapa-st" id="sapaSt" hidden></a></figure>
       <nav class="papan" aria-labelledby="papanT">
         <h3 id="papanT">Mau mengurus apa?</h3>
         <ul>
@@ -3638,6 +3651,8 @@ function buildToc(){
 function go(i, fromHash){
   i = Math.max(0, Math.min(pages.length - 1, i));
   const back = i < cur;
+  if (i !== cur) pages[0].classList.remove('awal'); // sampul pertama kali tampil tanpa animasi
+  document.documentElement.classList.remove('tuju');
   pages[cur].classList.remove('active','back');
   cur = i;
   const p = pages[cur];
@@ -6681,6 +6696,29 @@ go(si >= 0 ? si : 0, !startId);
 if (si >= 0 && startId !== slug(pages[si])) { try{ history.replaceState(null, '', '#' + slug(pages[si])); }catch(e){} }
 // tautan internal: href ikut memakai kode halaman (berguna saat tautan disalin)
 $$('a[data-go]').forEach(a => { const i = pages.findIndex(p => p.dataset.id === a.dataset.go); if (i >= 0) a.setAttribute('href', '#' + slug(pages[i])); });
+
+/* ---------------- gambar disiapkan lebih dulu ----------------
+   Gambar halaman ini, dua halaman berikutnya, dan satu halaman sebelumnya diunduh saat HP sedang senggang.
+   Bila buku dipasang sebagai aplikasi, semua gambar buku disimpan sekali agar halaman mana pun langsung tampil.
+   Tidak dijalankan pada mode hemat data atau jaringan 2G. */
+(function(){
+  const kon = navigator.connection || {};
+  if (!/^https?:$/.test(location.protocol) || kon.saveData || /2g/.test(kon.effectiveType || '')) return;
+  const senggang = f => window.requestIdleCallback ? requestIdleCallback(f, {timeout: 1500}) : setTimeout(f, 200);
+  const siapkan = () => [cur, cur + 1, cur + 2, cur - 1].forEach(i => { if (pages[i]) $$('img[loading=lazy]', pages[i]).forEach(g => { g.loading = 'eager'; }); });
+  const semua = async () => {
+    const reg = await navigator.serviceWorker.ready;
+    if (!reg.active || !navigator.serviceWorker.controller) return; // dilanjutkan saat aplikasi dibuka berikutnya
+    const daftar = new Set([...$$('.page img[src]').map(g => g.src), ...$$('[data-img]').map(b => new URL(b.dataset.img, location.href).href)]);
+    for (const u of daftar) if (u.startsWith(location.origin) && !await caches.match(u)) await fetch(u, {priority: 'low'}).then(r => r.blob());
+  };
+  const mulai = () => {
+    senggang(siapkan);
+    pageHooks.push(() => senggang(siapkan));
+    if ('serviceWorker' in navigator && (matchMedia('(display-mode: standalone)').matches || navigator.standalone)) setTimeout(() => semua().catch(() => {}), 4000);
+  };
+  if (document.readyState === 'complete') mulai(); else addEventListener('load', mulai);
+})();
 
 /* ---------------- lanjutkan membaca dari halaman terakhir ---------------- */
 (function(){
