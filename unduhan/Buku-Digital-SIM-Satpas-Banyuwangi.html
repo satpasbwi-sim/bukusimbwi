@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="versi-buku" content="202612311829">
+<meta name="versi-buku" content="202612311832">
 <!-- Pengaman: halaman hanya boleh memuat/mengirim data ke sumber yang tercantum di sini -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://satpasbwi.goatcounter.com; connect-src 'self' https://satpasbwi.goatcounter.com https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.googleusercontent.com; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>Buku Digital SIM Banyuwangi</title>
@@ -35,7 +35,7 @@
   --accent:#f5b81c; --accent-hi:#ffd04d; --accent-soft:#fff5d9; --danger:#b92525; --danger-soft:#fcecea;
   --ok:#0b6b3f; --ok-soft:#e5f4ec; --warn:#875200; --warn-soft:#fff1da;
   --shadow:0 16px 40px rgba(11,44,86,.14); --shadow-sm:none;
-  --radius:16px; --fs:16px; --bar:60px; --jl:28px; --atas:calc(var(--bar) + var(--jl)); --bawah:calc(var(--jl) + env(safe-area-inset-bottom));
+  --radius:16px; --fs:16px; --bar:60px; --jl:20px; --atas:calc(var(--bar) + var(--jl)); --bawah:calc(var(--jl) + env(safe-area-inset-bottom));
   --font-display:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;
   color-scheme:light;
 }
@@ -699,7 +699,7 @@ details.hol summary span:first-child{flex:1;min-width:0;white-space:nowrap;overf
 .rottip button{flex:none;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px;width:30px;height:30px}
 /* HP posisi mendatar (landscape): bilah atas & bawah lebih ringkas agar area baca lebih luas */
 @media (orientation:landscape) and (max-height:520px){
-  :root{--bar:46px;--jl:22px}
+  :root{--bar:46px;--jl:16px}
   .ib{height:36px;min-width:36px}
   .nav{padding:4px 12px}
   .nav .btn{min-height:36px;padding:4px 14px}
@@ -1123,13 +1123,13 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .toc-quick>:last-child:nth-child(odd){grid-column:1/-1}
 .ib[hidden]{display:none}
 /* teks berjalan di kepala dan kaki halaman; ketuk untuk menjeda */
-.jalan{display:block;width:100%;height:var(--jl);padding:0;border:0;border-radius:0;background:var(--rambu);color:#fff;overflow:hidden;font-family:var(--font-display);font-size:1rem;font-weight:600;line-height:var(--jl);white-space:nowrap;text-align:left;cursor:pointer}
+.jalan{display:block;width:100%;height:var(--jl);padding:0;border:0;border-radius:0;background:var(--rambu);color:#fff;overflow:hidden;font-family:var(--font-display);font-size:12px;font-weight:600;line-height:var(--jl);white-space:nowrap;text-align:left;cursor:pointer}
 .jalan.atas{position:sticky;top:0;z-index:31}
 .jalan.bawah{position:fixed;left:0;bottom:0;z-index:26;height:var(--bawah);padding-bottom:env(safe-area-inset-bottom)}
 .jalan:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .jalan i{display:inline-flex;font-style:normal;will-change:transform;animation:jalan 90s linear infinite}
-.jalan i span{display:inline-flex;align-items:center;gap:28px;padding-right:28px}
-.jalan i span::after{content:"";width:28px;height:3px;background:var(--accent)}
+.jalan i span{display:inline-flex;align-items:center;gap:22px;padding-right:22px}
+.jalan i span::after{content:"";width:20px;height:2px;background:var(--accent)}
 .jalan.jeda i{animation-play-state:paused}
 @keyframes jalan{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.jalan{text-align:center}.jalan i{animation:none}.jalan i span:not(:first-child),.jalan i span::after{display:none}.jalan i span{padding:0}}
