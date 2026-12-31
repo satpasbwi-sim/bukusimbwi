@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="versi-buku" content="202612311758">
+<meta name="versi-buku" content="202612311820">
 <!-- Pengaman: halaman hanya boleh memuat/mengirim data ke sumber yang tercantum di sini -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://satpasbwi.goatcounter.com; connect-src 'self' https://satpasbwi.goatcounter.com https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.googleusercontent.com; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>Buku Digital SIM Banyuwangi</title>
@@ -45,7 +45,7 @@
   --accent:#f5b81c; --accent-hi:#ffd04d; --accent-soft:#fff5d9; --danger:#b92525; --danger-soft:#fcecea;
   --ok:#0b6b3f; --ok-soft:#e5f4ec; --warn:#875200; --warn-soft:#fff1da;
   --shadow:0 16px 40px rgba(11,44,86,.14); --shadow-sm:none;
-  --radius:16px; --fs:16px; --bar:60px;
+  --radius:16px; --fs:16px; --bar:60px; --jl:28px; --atas:calc(var(--bar) + var(--jl)); --bawah:calc(var(--jl) + env(safe-area-inset-bottom));
   --font-display:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;
   color-scheme:light;
 }
@@ -75,7 +75,7 @@ img{max-width:100%;height:auto;display:block}
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* ---------- top bar ---------- */
-.topbar{position:sticky;top:0;z-index:30;height:var(--bar);background:var(--surface);color:var(--ink);display:flex;align-items:center;gap:8px;padding:0 18px}
+.topbar{position:sticky;top:var(--jl);z-index:30;height:var(--bar);background:var(--surface);color:var(--ink);display:flex;align-items:center;gap:8px;padding:0 18px}
 .topbar .t{flex:1;min-width:0;line-height:1.25}
 .topbar .t b{display:block;font-family:var(--font-display);font-size:1.12rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topbar .t span{font-size:.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
@@ -84,7 +84,7 @@ img{max-width:100%;height:auto;display:block}
 .ib:active{background:var(--line)}
 .ib svg{width:20px;height:20px;flex:none}
 .hide-sm{display:inline}
-.progress{position:sticky;top:var(--bar);z-index:29;height:5px;background:var(--surface);--marka:repeating-linear-gradient(90deg,#000 0 22px,transparent 22px 34px)}
+.progress{position:sticky;top:var(--atas);z-index:29;height:5px;background:var(--surface);--marka:repeating-linear-gradient(90deg,#000 0 22px,transparent 22px 34px)}
 .progress::before,.progress i{content:"";position:absolute;left:0;top:0;height:3px;-webkit-mask:var(--marka);mask:var(--marka)}
 .progress::before{width:100%;background:var(--line)}
 .progress i{width:0;background:var(--accent);transition:width .35s cubic-bezier(.22,1,.36,1)}
@@ -112,10 +112,18 @@ img{max-width:100%;height:auto;display:block}
 .drawer header .efek{font-size:.85rem}
 .drawer header .efek[aria-pressed="false"]{opacity:.7}
 /* Tampilan baca: huruf ramah disleksia & kontras tinggi (sakelar di panel Daftar Isi) */
-.tampil{position:fixed;top:calc(var(--bar) + 6px);right:14px;z-index:35;width:min(340px,calc(100vw - 28px));display:grid;gap:8px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.tampil{position:fixed;top:calc(var(--atas) + 6px);right:14px;z-index:35;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - var(--atas) - var(--jl) - 12px);overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
 .tampil[hidden]{display:none}
-.tampil .ukur{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tampil .ib{width:100%}
+.tampil .ukur{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-weight:600}
+.tampil .ukur span{flex:1;padding-left:4px}
+.tampil .ukur .ib{width:64px}
+.ak{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;border:1.5px solid transparent;border-radius:10px;background:var(--surface-2);color:var(--ink);font-size:.98rem;font-weight:600;line-height:1.2;text-align:left;text-decoration:none}
+.ak[hidden]{display:none}
+.ak:hover{background:var(--brand-soft)}
+.ak svg,.ak b{flex:none;width:24px;color:var(--brand)}
+.ak svg{height:24px}
+.ak b{font-size:1.1rem;font-weight:700;text-align:center}
+.ak[aria-checked="true"],.ak[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
 .tampil .inti-sw{justify-content:space-between;text-align:left}
 :root[data-disleksia]{--font-display:"Lexend","Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 :root[data-disleksia] body{font-family:"Lexend","Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.04em;word-spacing:.14em;line-height:1.8}
@@ -166,7 +174,7 @@ img{max-width:100%;height:auto;display:block}
 .sres small{display:block;color:var(--muted);font-size:.82rem}
 
 /* ---------- book ---------- */
-main{max-width:1000px;margin:0 auto;padding:18px 28px 120px;overflow-x:clip}
+main{max-width:1000px;margin:0 auto;padding:18px 28px 148px;overflow-x:clip}
 .page{display:none;position:relative}
 .page.active{display:block;animation:inR .38s cubic-bezier(.22,1,.36,1)}
 .page.active.back{animation:inL .38s cubic-bezier(.22,1,.36,1)}
@@ -373,24 +381,7 @@ blockquote.maklumat{margin:0 0 22px;padding:30px clamp(20px,4.5vw,44px);border-r
 .papan small{display:block;font-size:.96rem;color:#dbe8f8}
 .papan svg{width:26px;height:26px;transition:transform .18s}
 .papan a:hover svg{transform:translateX(4px)}
-.akses{grid-column:1/-1}
-.akses h3{margin:4px 0 12px}
-.akses-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.akses-grid button{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font-weight:600;font-size:1.05rem;line-height:1.2;text-align:left}
-.akses-grid button:hover{background:var(--brand-soft)}
-.akses-grid [hidden]{display:none}
-.akses-grid svg,.akses-grid b{flex:none;width:28px;color:var(--brand)}
-.akses-grid svg{height:28px}
-.akses-grid b{font-size:1.25rem;font-weight:700;text-align:center}
-.akses-grid [aria-checked="true"],.akses-grid [aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
-.akses-grid [aria-checked="true"]::after{content:"Aktif";margin-left:auto;color:var(--brand);font-size:.92rem}
-@media (max-width:760px){.akses-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.akses-grid button{flex-direction:column;align-items:flex-start;justify-content:center;padding:12px;gap:5px;font-size:1rem}.akses-grid b{text-align:left}.akses-grid [aria-checked="true"]::after{margin:0}}
-.tampil-isi{display:grid;gap:6px;padding:0 16px 12px}
-.tampil-isi .inti-sw{justify-content:space-between;text-align:left}
 .cov-kaki{grid-column:1/-1;display:grid;gap:10px;color:var(--muted)}
-.cfeat{display:flex;flex-wrap:wrap;gap:4px 26px}
-.cfeat b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;margin-right:.3em}
-.cfeat b,.cfeat span{display:inline}
 .chint{margin:0;font-size:.98rem}
 @media (max-width:760px){
   .cover .ct{grid-template-columns:minmax(0,1fr);gap:20px;padding:10px 0 20px}
@@ -414,7 +405,7 @@ blockquote.maklumat{margin:0 0 22px;padding:30px clamp(20px,4.5vw,44px);border-r
 .tocpage .grpbox a .pg{margin-left:auto;color:var(--muted);font-size:.95rem;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* bottom nav */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:12px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);justify-content:center;align-items:center}
+.nav{position:fixed;left:0;right:0;bottom:var(--bawah);z-index:25;display:flex;gap:12px;padding:10px 18px;background:var(--surface);border-top:1px solid var(--line);justify-content:center;align-items:center}
 .nav .btn{flex:1;max-width:340px;display:flex;align-items:center;justify-content:center;gap:8px;overflow:hidden}
 .nav .btn span{flex:none}.nav .btn #prevT,.nav .btn #nextT{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav .pn{font-size:.98rem;font-weight:500;color:var(--muted);min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
@@ -428,14 +419,13 @@ blockquote.maklumat{margin:0 0 22px;padding:30px clamp(20px,4.5vw,44px);border-r
 .lb .x{position:fixed;top:12px;right:12px;z-index:61}
 .lb .hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);color:#fff;font-size:.82rem;opacity:.7;background:rgba(0,0,0,.5);padding:4px 12px;border-radius:99px}
 
-@media (max-width:900px){.topbar .lebar{display:none}}
 @media (max-width:640px){
   :root{--bar:56px}
   .hide-sm{display:none}
-  main{padding:8px 16px 104px}
+  main{padding:8px 16px 132px}
   .pbody{padding:20px 0 26px}
   .ph{padding-top:16px}
-  .nav{gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+  .nav{gap:10px;padding:8px 12px}
   .nav .pn{min-width:52px;font-size:.94rem}
   /* HP: "sebelumnya" cukup panah agar judul halaman berikutnya terbaca */
   .nav #prev{flex:none;width:50px;padding:0}
@@ -451,7 +441,7 @@ blockquote.maklumat{margin:0 0 22px;padding:30px clamp(20px,4.5vw,44px);border-r
 }
 /* PC: daftar isi selalu tampil di kiri */
 @media screen and (min-width:1180px){
-  .drawer,.drawer:not(.on){top:var(--bar);width:316px;transform:none;visibility:visible;transition:none;z-index:20;background:var(--surface-2)}
+  .drawer,.drawer:not(.on){top:var(--atas);bottom:var(--bawah);width:316px;transform:none;visibility:visible;transition:none;z-index:20;background:var(--surface-2)}
   .drawer header{padding-top:16px}
   #btnToc,#btnClose{display:none}
   .topbar .t{padding-left:6px}
@@ -719,11 +709,11 @@ details.hol summary span:first-child{flex:1;min-width:0;white-space:nowrap;overf
 .rottip button{flex:none;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px;width:30px;height:30px}
 /* HP posisi mendatar (landscape): bilah atas & bawah lebih ringkas agar area baca lebih luas */
 @media (orientation:landscape) and (max-height:520px){
-  :root{--bar:46px}
+  :root{--bar:46px;--jl:22px}
   .ib{height:36px;min-width:36px}
-  .nav{padding:4px 12px calc(4px + env(safe-area-inset-bottom))}
+  .nav{padding:4px 12px}
   .nav .btn{min-height:36px;padding:4px 14px}
-  main{padding-top:8px;padding-bottom:66px}
+  main{padding-top:8px;padding-bottom:88px}
   .ph{padding-top:12px}
 }
 
@@ -801,7 +791,7 @@ svg.route path{fill:none;stroke:#f2b705;stroke-width:5;stroke-linecap:round;stro
 .salah li .v{color:var(--ok)}
 @media (max-width:640px){.salah ol{grid-template-columns:1fr}}
 /* B.13.2 uji sirkuit S & kuis lulus/gagal · B.13.1 uji praktik SIM A */
-.uji{scroll-margin-top:72px}
+.uji{scroll-margin-top:100px}
 .uji:focus{outline:none}
 .uji .st{cursor:default}
 .us-hud{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
@@ -846,7 +836,7 @@ svg.route path{fill:none;stroke:#f2b705;stroke-width:5;stroke-linecap:round;stro
 @media (min-width:641px){.pact .sr{position:static!important;width:auto;height:auto;margin:0;clip:auto;overflow:visible}}
 .pact button:hover,.pact a:hover{background:var(--brand-soft)}
 .pact button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#1b1400}
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--brand-deep);color:#fff;padding:11px 18px;border-radius:10px;font-size:1rem;box-shadow:0 10px 26px rgba(0,0,0,.28);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);background:var(--brand-deep);color:#fff;padding:11px 18px;border-radius:10px;font-size:1rem;box-shadow:0 10px 26px rgba(0,0,0,.28);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 .resume{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:26;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px;padding:11px 12px 11px 14px;box-shadow:var(--shadow)}
 .resume[hidden]{display:none}
@@ -1042,7 +1032,7 @@ mark.hl{background:#ffe066;color:#1b1400;border-radius:3px;padding:0 2px}
 
 /* print = cetak seluruh buku */
 @media print{
-  .topbar,.progress,.nav,.drawer,.scrim,.lb,.noprint,.pact,.sdlg,.toast{display:none!important}
+  .topbar,.jalan,.progress,.nav,.drawer,.scrim,.lb,.noprint,.pact,.sdlg,.toast{display:none!important}
   body{background:#fff}
   main{max-width:none;padding:0}
   .page{display:block!important;box-shadow:none;border:none;break-after:page;animation:none!important}
@@ -1117,6 +1107,75 @@ mark.hl{background:#ffe066;color:#1b1400;border-radius:3px;padding:0 2px}
 :is(.card,.note,.widget .out) .chip{background:var(--surface)}
 body:has(.page[data-id="sampul"].active) .rottip{display:none}
 @media (max-width:760px){.cov-foto{order:-1;aspect-ratio:2/1}.cov-foto img{object-position:50% 92%}.cov-txt>p:not(.sapa){display:none}.cover .cbtn{margin-top:16px}}
+/* pop-up: kepala selalu terlihat, isi yang bergulir, posisi di tengah layar */
+.wiz.on{display:flex}
+.wiz .box{width:100%;margin:auto;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;border-radius:16px}
+.wiz .hd{flex:none}
+.wiz .bd{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+.wiz .wnav:not(.whasil){position:sticky;bottom:-20px;margin:16px 0 -20px;padding:12px 0 16px;background:var(--surface)}
+.wiz .baru-tgl{font-size:1.2rem;letter-spacing:0;color:var(--ink);margin:20px 0 10px}
+.wiz .baru-tgl:first-child{margin-top:0}
+.sdlg input[type=search]{padding:10px 14px;min-height:44px;border:1px solid var(--muted);border-radius:10px;background:var(--surface);color:var(--ink);-webkit-appearance:none;appearance:none}
+input[type=search]::-webkit-search-cancel-button{display:none}
+:is(input:not([type=radio],[type=checkbox]),select,textarea):focus-visible{outline:2px solid var(--brand);outline-offset:0;box-shadow:none}
+.sdlg .chips button{min-height:38px}
+.cap{width:104px;height:104px}
+.cap .n{font-size:.74rem;letter-spacing:0;max-width:84px}
+.lb .x{background:#fff;color:#12233b;border-color:#fff}
+.g4>.card:last-child:nth-child(odd){grid-column:auto}
+/* gambar soal tidak menghabiskan layar sehingga pilihan jawaban langsung terlihat */
+.simx-fig{max-width:calc(42vh * 16 / 9);margin-left:auto;margin-right:auto}
+@media (max-width:640px){
+  .wiz .hd{padding:10px 12px}
+  .wiz .hd h2{font-size:1.15rem}
+  .g4>.card:last-child:nth-child(odd){grid-column:1/-1}
+}
+.toc-quick>:last-child:nth-child(odd){grid-column:1/-1}
+.ib[hidden]{display:none}
+/* teks berjalan di kepala dan kaki halaman; ketuk untuk menjeda */
+.jalan{display:block;width:100%;height:var(--jl);padding:0;border:0;border-radius:0;background:var(--rambu);color:#fff;overflow:hidden;font-family:var(--font-display);font-size:1rem;font-weight:600;line-height:var(--jl);white-space:nowrap;text-align:left;cursor:pointer}
+.jalan.atas{position:sticky;top:0;z-index:31}
+.jalan.bawah{position:fixed;left:0;bottom:0;z-index:26;height:var(--bawah);padding-bottom:env(safe-area-inset-bottom)}
+.jalan:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.jalan i{display:inline-flex;font-style:normal;will-change:transform;animation:jalan 90s linear infinite}
+.jalan i span{display:inline-flex;align-items:center;gap:28px;padding-right:28px}
+.jalan i span::after{content:"";width:28px;height:3px;background:var(--accent)}
+.jalan.jeda i{animation-play-state:paused}
+@keyframes jalan{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.jalan{text-align:center}.jalan i{animation:none}.jalan i span:not(:first-child),.jalan i span::after{display:none}.jalan i span{padding:0}}
+/* HP mendatar */
+@media (orientation:landscape) and (max-height:520px){
+  .cover .ct{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px 22px;padding:8px 0 16px}
+  .cov-foto{order:0;max-height:none}
+  .cover .ct{padding-top:2px}
+  .cov-id{margin-bottom:4px}.covlogo{width:38px}
+  .cover h2{font-size:1.8rem;margin-bottom:2px}
+  .cover .cbtn{margin-top:4px;gap:6px}
+  .cover .cbtn .btn{min-height:40px;padding:4px 12px;font-size:1rem}
+  .pact{padding:10px 0}.pact button,.pact a{height:38px}
+  .papan ul{display:grid;column-gap:18px}
+  .ph h2{font-size:1.9rem;margin-top:12px;max-width:none}
+  .drawer header{padding:6px 14px}
+  .search{padding:0 14px 8px}
+  .wiz,.sdlg{padding:8px}
+  .wiz .box{max-width:700px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+  .wiz .hd{padding:6px 12px}
+  .wopts{grid-template-columns:1fr 1fr}
+  .sdlg .box{margin-top:0;max-width:700px;max-height:calc(100vh - 16px)}
+  .sdlg .chips{flex:none;flex-wrap:nowrap;overflow-x:auto}
+  .sdlg .chips button{flex:none}
+  .tampil{width:min(560px,calc(100vw - 24px));grid-template-columns:repeat(3,1fr)}
+  .tampil .ukur{grid-column:1/-1}
+  .ak{min-height:50px}
+  .kartu .bd{grid-template-columns:auto minmax(0,1fr);align-content:start;gap:10px 18px}
+  .kartu .bd canvas{grid-column:1;grid-row:1/4;height:calc(100vh - 100px)}
+  .kartu .bd>:not(canvas){grid-column:2}
+  .simx-box header{padding:4px 12px}
+  .simx-body{padding-top:10px}
+  .simx-fig{float:left;width:47%;margin:0 18px 10px 0}
+  .simx-q,.simx-opts,.simx-fig~.simx-act{overflow:hidden}
+  .lb .hint{display:none}
+}
 </style>
 <script>
 /* Pastikan pembaca selalu mendapat versi buku terbaru.
@@ -1139,27 +1198,27 @@ body:has(.page[data-id="sampul"].active) .rottip{display:none}
 </head>
 <body>
 
+<button type="button" class="jalan atas noprint" aria-pressed="false" aria-label="Jeda teks berjalan Satpas Polresta Banyuwangi" title="Ketuk untuk menjeda"><i aria-hidden="true"><span>Satpas Polresta Banyuwangi</span></i></button>
 <header class="topbar">
   <h1 class="sr">Buku Digital Interaktif Layanan Penerbitan SIM Satpas Polresta Banyuwangi</h1>
   <button class="ib" id="btnToc" aria-label="Daftar isi" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="hide-sm">Daftar Isi</span></button>
   <div class="t"><b id="curTitle">Buku Digital Interaktif Layanan SIM</b><span>Satpas Polresta Banyuwangi</span></div>
   <button class="ib" id="btnSearch" aria-label="Cari di buku" title="Cari (tekan /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="hide-sm">Cari</span></button>
-  <button class="ib" id="btnListen" aria-label="Dengarkan halaman ini" aria-pressed="false" title="Dengarkan (baca suara)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="hide-sm" id="btnListenT">Dengarkan</span></button>
-  <button class="ib lebar" data-huruf="-1" aria-label="Perkecil huruf" title="Perkecil huruf">A−</button>
-  <button class="ib lebar" data-huruf="1" aria-label="Perbesar huruf" title="Perbesar huruf">A+</button>
-  <button class="ib lebar" data-tema aria-label="Ganti tema terang/gelap" title="Ganti tema terang/gelap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-  <button class="ib" id="btnTampil" aria-label="Tampilan: ukuran huruf, tema, kontras" aria-expanded="false" aria-controls="tampil" title="Ukuran huruf, tema &amp; kontras"><b aria-hidden="true">Aa</b><span class="hide-sm">Tampilan</span></button>
+  <button class="ib" id="btnListen" hidden aria-label="Berhenti membacakan" aria-pressed="false" title="Dengarkan (baca suara)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Berhenti</span></button>
+  <button class="ib" id="btnTampil" aria-label="Aa Akses: ukuran huruf, dengarkan, disabilitas, tema" aria-expanded="false" aria-controls="tampil" title="Bantuan akses dan tampilan"><b aria-hidden="true">Aa</b><span>Akses</span></button>
   <button class="ib" id="btnPrint" aria-label="Cetak seluruh buku" title="Cetak / simpan PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg><span class="hide-sm">Cetak</span></button>
 </header>
-<div class="tampil noprint" id="tampil" role="group" aria-label="Tampilan baca" hidden>
-  <div class="ukur"><button type="button" class="ib" id="fsDown" data-huruf="-1" aria-label="Perkecil huruf">A− Perkecil</button><button type="button" class="ib" id="fsUp" data-huruf="1" aria-label="Perbesar huruf">A+ Perbesar</button></div>
-  <button type="button" class="ib" id="btnTheme" data-tema><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Ganti tema terang/gelap</button>
-  <button type="button" class="inti-sw" id="swDis" data-sakelar="disleksia" role="switch" aria-checked="false" title="Huruf Lexend, jarak huruf & baris lebih lega, latar krem"><span><span aria-hidden="true">🔤</span> Huruf mudah dibaca <small>(disleksia)</small></span><i aria-hidden="true"></i></button>
-  <button type="button" class="inti-sw" id="swKon" data-sakelar="kontras" role="switch" aria-checked="false" title="Warna hitam-putih tegas, garis tepi tebal, tautan bergaris bawah"><span><span aria-hidden="true">🌓</span> Kontras tinggi <small>(penglihatan kurang)</small></span><i aria-hidden="true"></i></button>
-  <button type="button" class="kom-drawer-btn" data-kom><span><span aria-hidden="true">💬</span> Komunikasi Tanpa Suara <small>(Teman Tuli)</small></span></button>
+<div class="tampil noprint" id="tampil" role="group" aria-label="Bantuan akses dan tampilan" hidden>
+  <div class="ukur"><span>Ukuran huruf</span><button type="button" class="ib" id="fsDown" data-huruf="-1" aria-label="Perkecil huruf">A−</button><button type="button" class="ib" id="fsUp" data-huruf="1" aria-label="Perbesar huruf">A+</button></div>
+  <button type="button" class="ak" data-listen aria-pressed="false" title="Dengarkan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Dengarkan</span></button>
+  <button type="button" class="ak" data-kom><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/><path d="M8.5 11h7M8.5 14h4"/></svg><span>Kartu Teman Tuli</span></button>
+  <button type="button" class="ak" role="switch" aria-checked="false" data-sakelar="disleksia" title="Ramah disleksia: huruf Lexend, jarak huruf dan baris lebih lega"><b aria-hidden="true">Ab</b><span>Huruf mudah dibaca</span></button>
+  <button type="button" class="ak" role="switch" aria-checked="false" data-sakelar="kontras" title="Untuk penglihatan kurang jelas: warna hitam-putih tegas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg><span>Kontras tinggi</span></button>
+  <button type="button" class="ak" id="btnTheme" data-tema><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Tema terang/gelap</span></button>
+  <a class="ak" href="#B.18" data-go="b15"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4.5" r="1.8"/><path d="M11 8v6h5l2.5 5M11 10.500h4M8 11.500a5 5 0 1 0 6.500 6.500"/></svg><span>Layanan disabilitas</span></a>
 </div>
 <div class="progress"><i id="prog"></i></div>
-<div class="rottip noprint" id="rotTip" role="region" aria-label="Tips tampilan" hidden><span>📱 <b>Tips:</b> putar HP ke posisi <b>mendatar (landscape)</b> untuk melihat poster &amp; tabel lebih lebar.</span><button type="button" id="rotTipX" aria-label="Tutup tips">✕</button></div>
+<div class="rottip noprint" id="rotTip" role="region" aria-label="Tips tampilan" hidden><span>Putar HP mendatar agar poster dan tabel tampil lebih besar.</span><button type="button" id="rotTipX" aria-label="Tutup tips">✕</button></div>
 
 <div class="sdlg" id="sdlg" role="dialog" aria-modal="true" aria-label="Cari di buku">
   <div class="box">
@@ -1214,11 +1273,6 @@ body:has(.page[data-id="sampul"].active) .rottip{display:none}
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Daftar isi">
   <header><b>Daftar Isi</b><button class="ib efek" id="btnEfek" aria-pressed="true" title="Suara &amp; getar saat berinteraksi">🔔<span class="hide-sm"> Suara</span><span class="sr"> &amp; getar</span></button><button class="ib" id="btnClose" aria-label="Tutup">✕</button></header>
-  <div class="tampil-isi" role="group" aria-label="Bantuan akses">
-    <button type="button" class="inti-sw" data-sakelar="disleksia" role="switch" aria-checked="false" title="Huruf Lexend, jarak huruf & baris lebih lega, latar krem"><span><span aria-hidden="true">🔤</span> Huruf mudah dibaca <small>(disleksia)</small></span><i aria-hidden="true"></i></button>
-    <button type="button" class="inti-sw" data-sakelar="kontras" role="switch" aria-checked="false" title="Warna hitam-putih tegas, garis tepi tebal, tautan bergaris bawah"><span><span aria-hidden="true">🌓</span> Kontras tinggi <small>(penglihatan kurang)</small></span><i aria-hidden="true"></i></button>
-    <button type="button" class="kom-drawer-btn" data-kom><span><span aria-hidden="true">💬</span> Komunikasi Tanpa Suara <small>(Teman Tuli)</small></span></button>
-  </div>
   <div class="search"><input type="text" id="q" placeholder="Cari topik… (mis. tarif, psikologi, poin)" autocomplete="off"></div>
   <div class="sres toc" id="sres" hidden></div>
   <nav class="toc" id="toc"></nav>
@@ -1259,25 +1313,8 @@ body:has(.page[data-id="sampul"].active) .rottip{display:none}
           <li><a href="#C.7" data-go="c-p3k"><span class="k">C.7</span><span><b>Pertolongan pertama</b><small>Langkah saat ada kecelakaan</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
         </ul>
       </nav>
-      <section class="akses noprint" aria-labelledby="aksesT">
-        <h3 id="aksesT">Bantuan akses dan disabilitas</h3>
-        <div class="akses-grid">
-          <button type="button" data-listen aria-pressed="false" title="Dengarkan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Dengarkan</span></button>
-          <button type="button" data-kom><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/><path d="M8.500 11h7M8.500 14h4"/></svg><span>Komunikasi tanpa suara</span></button>
-          <button type="button" role="switch" aria-checked="false" data-sakelar="disleksia"><b aria-hidden="true">Aa</b><span>Huruf mudah dibaca</span></button>
-          <button type="button" role="switch" aria-checked="false" data-sakelar="kontras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg><span>Kontras tinggi</span></button>
-          <button type="button" data-huruf="1"><b aria-hidden="true">A+</b><span>Perbesar huruf</span></button>
-          <button type="button" data-huruf="-1"><b aria-hidden="true">A−</b><span>Perkecil huruf</span></button>
-        </div>
-      </section>
       <div class="cov-kaki">
-      <div class="cfeat">
-        <div><b id="covPages">31</b><span>halaman materi</span></div>
-        <div><b id="covQuiz">80+</b><span>soal kuis acak</span></div>
-        <div><b id="covTools">12</b><span>alat interaktif</span></div>
-        <div><b>4</b><span>inovasi layanan</span></div>
-      </div>
-      <p class="chint noprint">Geser layar atau pakai tombol di bawah untuk membalik halaman. Di komputer, tombol panah ← → juga bisa.</p>
+      <p class="chint noprint">Geser layar atau pakai tombol di bawah untuk membalik halaman. Di komputer, bisa juga dengan tombol panah kiri dan kanan.</p>
       <div class="asli" id="asli">
         <span class="st" id="asliSt" role="status" hidden></span>
       </div>
@@ -1319,18 +1356,16 @@ body:has(.page[data-id="sampul"].active) .rottip{display:none}
       <button type="button" class="wizcta toc" data-wiz><span class="ic" aria-hidden="true">🧭</span><span><b>Bingung mulai dari mana?</b><small>Cek SIM apa yang Anda butuhkan: syarat, biaya & tempat mengurusnya</small></span><span aria-hidden="true">→</span></button>
       <button type="button" class="wizcta toc" data-baru><span class="ic" aria-hidden="true">✨</span><span><b>Apa yang baru?</b><small>Fitur &amp; halaman yang baru ditambahkan ke buku ini</small></span><i class="dot" hidden></i><span aria-hidden="true">→</span></button>
       <button type="button" class="wizcta toc" data-paspor><span class="ic" aria-hidden="true">🛂</span><span><b>Paspor Pengendara · <span data-paspor-n>0/8</span> stempel</b><small>Lulus kuis &amp; simulasi, kumpulkan stempel khas Banyuwangi, naikkan Kartu Pengendara Bijak ke Perunggu, Perak, Emas</small></span><span aria-hidden="true">→</span></button>
-      <button type="button" class="wizcta toc" data-kom><span class="ic" aria-hidden="true">💬</span><span><b>Kartu Komunikasi Tanpa Suara</b><small>Untuk Teman Tuli/Wicara: kartu kalimat siap tunjuk berukuran besar &amp; papan ketik dialog bolak-balik dengan petugas</small></span><span aria-hidden="true">→</span></button>
     </div>
     <div id="tocPage"></div>
     <div class="note"><b>Cara menggunakan buku ini</b>
       <ul>
         <li>Tombol <b>Daftar Isi</b> (kiri atas) menampilkan menu, di komputer menu ini selalu tampil di sisi kiri; tombol <b>🔍 Cari</b> langsung mencari kata di seluruh halaman (mis. “perpanjangan”, “biaya”, “hilang”).</li>
-        <li>Tombol <b>🔊 Dengarkan</b> membacakan isi halaman dengan suara bawaan HP/browser, cocok bagi tunanetra (program <a href="#b15" data-go="b15">SIBABA</a>) dan lansia.</li>
+        <li>Tombol <b>Aa Akses</b> (kanan atas), lalu <b>Dengarkan</b>, membacakan isi halaman dengan suara bawaan HP/browser, cocok bagi tunanetra (program <a href="#b15" data-go="b15">SIBABA</a>) dan lansia.</li>
         <li>Tombol <b>Bagikan ke WhatsApp</b> di atas setiap halaman mengirim tautan langsung ke halaman tersebut.</li>
         <li>Klik gambar poster untuk memperbesar; klik sekali lagi untuk zoom.</li>
         <li>Bagian bertanda <span class="chip">INTERAKTIF</span> berisi kalkulator, pengecek, dan kuis yang bisa dicoba langsung.</li>
-        <li>Tombol <b>Aa</b> (kanan atas) berisi ukuran huruf dan tema terang/gelap; tombol <b>Cetak</b> mencetak/menyimpan seluruh buku sebagai PDF.</li>
-        <li>Sakelar <b>🔤 Huruf mudah dibaca</b> (ramah disleksia) dan <b>🌓 Kontras tinggi</b> (untuk penglihatan kurang jelas) ada di sampul, di bagian atas panel <b>Daftar Isi</b>, dan di tombol <b>Aa</b>.</li>
+        <li>Tombol <b>Aa Akses</b> juga berisi ukuran huruf, tema terang/gelap, huruf ramah disleksia, kontras tinggi, dan kartu komunikasi untuk Teman Tuli. Tombol <b>Cetak</b> (di komputer) mencetak atau menyimpan seluruh buku sebagai PDF.</li>
       </ul>
     </div>
   </div>
@@ -2968,7 +3003,7 @@ body:has(.page[data-id="sampul"].active) .rottip{display:none}
 
 <!-- ================= b9 · Persyaratan E-Rikkes dan E-PPSI ================= -->
 <section class="page" data-id="b9" data-code="C.3" data-group="C" data-title="Persyaratan E-Rikkes &amp; E-PPSI">
-  <div class="ph"><span class="code">C.3</span><span class="grp">Materi Tambahan</span><h2>Persyaratan E-Rikkes dan E-PPSI</h2><p>Kesehatan jasmani (E-RIKKES) dan kesehatan rohani (E-PPSI) — berlaku sejak 1 Januari 2024.</p></div>
+  <div class="ph"><span class="code">C.3</span><span class="grp">Materi Tambahan</span><h2>Persyaratan <span style="white-space:nowrap">E-Rikkes</span> dan <span style="white-space:nowrap">E-PPSI</span></h2><p>Kesehatan jasmani (E-RIKKES) dan kesehatan rohani (E-PPSI) — berlaku sejak 1 Januari 2024.</p></div>
   <div class="pbody">
     <figure class="poster"><img src="img/poster-panduan-persyaratan-kesehatan-dan-psikolo.webp" alt="Poster panduan persyaratan kesehatan dan psikologi" width="1400" height="781" loading="lazy" decoding="async"><figcaption>🔍 Perbesar</figcaption></figure>
     <div class="grid g3">
@@ -3526,6 +3561,7 @@ body:has(.page[data-id="sampul"].active) .rottip{display:none}
   <button type="button" class="x" id="resumeX" aria-label="Tutup, mulai dari sampul">✕</button>
 </div>
 
+<button type="button" class="jalan bawah noprint" aria-pressed="false" aria-label="Jeda teks berjalan Satpas Polresta Banyuwangi" title="Ketuk untuk menjeda"><i aria-hidden="true"><span>Satpas Polresta Banyuwangi</span></i></button>
 <nav class="nav" aria-label="Pindah halaman">
   <button type="button" class="btn alt busq noprint" data-bus hidden aria-label="Bus SIM Keliling hari ini di mana?" title="Bus SIM Keliling hari ini"><span aria-hidden="true">🚌</span><span class="hide-sm">Bus hari ini</span></button>
   <button class="btn ghost" id="prev" aria-label="Halaman sebelumnya"><span aria-hidden="true">←</span><span id="prevT">Sebelumnya</span></button>
@@ -3733,7 +3769,13 @@ setFs(fs);
 const tpl = $('#tampil'), bTpl = $('#btnTampil');
 const bukaTampil = on => { tpl.hidden = !on; bTpl.setAttribute('aria-expanded', on); };
 bTpl.onclick = () => bukaTampil(tpl.hidden);
-document.addEventListener('click', e => { if (!tpl.hidden && (!e.target.closest('#tampil,#btnTampil') || e.target.closest('[data-kom]'))) bukaTampil(false); });
+/* teks berjalan: isi digandakan agar tidak terputus; ketuk salah satu untuk menjeda keduanya */
+const jalan = $$('.jalan');
+const jedaJalan = v => jalan.forEach(b => { b.classList.toggle('jeda', v); b.setAttribute('aria-pressed', v); });
+jalan.forEach(b => { const i = b.firstElementChild, t = i.innerHTML; i.innerHTML = t.repeat(20);
+  b.onclick = () => { const v = !b.classList.contains('jeda'); jedaJalan(v); store.set('sim-jalan-jeda', v ? 1 : 0); }; });
+if (+store.get('sim-jalan-jeda', 0)) jedaJalan(true);
+document.addEventListener('click', e => { if (!tpl.hidden && (!e.target.closest('#tampil,#btnTampil') || e.target.closest('[data-kom],[data-listen],[data-go]'))) bukaTampil(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !tpl.hidden) { bukaTampil(false); bTpl.focus(); } });
 $$('[data-huruf]').forEach(b => b.onclick = () => setFs(fs + +b.dataset.huruf));
 // tampilan baca: huruf ramah disleksia (Lexend, dimuat hanya bila dinyalakan) & kontras tinggi
@@ -4168,7 +4210,7 @@ renderCk();
 (function(){
   const BARU = [
     {tgl: '2026-12-31', item: [
-      {ic: '🛣️', j: 'Wajah baru buku: rapi seperti rambu petunjuk jalan', d: 'Sampul kini langsung menunjukkan layanan yang paling dicari, huruf lebih besar, dan bantuan akses (dengarkan, komunikasi tanpa suara, huruf mudah dibaca, kontras tinggi, ukuran huruf) tersedia langsung di sampul. Di komputer, daftar isi selalu tampil di sisi kiri.', go: 'sampul', l: 'Lihat sampul'}
+      {ic: '🛣️', j: 'Wajah baru buku: rapi seperti rambu petunjuk jalan', d: 'Sampul kini langsung menunjukkan layanan yang paling dicari, huruf lebih besar, dan bantuan akses (dengarkan, komunikasi tanpa suara, huruf mudah dibaca, kontras tinggi, ukuran huruf) terkumpul di tombol Aa Akses di kanan atas. Di komputer, daftar isi selalu tampil di sisi kiri.', go: 'sampul', l: 'Lihat sampul'}
     ]},
     {tgl: '2026-12-01', item: [
       {ic: '✨', j: 'Tampilan baru yang lebih elegan dan modern', d: 'Sampul depan, Daftar Isi bergaya majalah digital, kepala halaman bergaya elegan, kartu materi, dan bilah navigasi kini tampil lebih rapi, mewah, dan nyaman dibaca di HP maupun komputer.', go: 'daftar-isi', l: 'Lihat Daftar Isi'}
@@ -4192,7 +4234,7 @@ renderCk();
       {ic: '⚠️', j: 'Titik rawan lalu lintas Banyuwangi', d: 'Lokasi rawan kecelakaan, rawan kemacetan, rawan pelanggaran, dan blackspot Jembatan Tambong (Pakistaji), lengkap dengan tips berkendara dan petunjuk arah Google Maps.', go: 'c-rawan', l: 'Buka C.6'}
     ]},
     {tgl: '2026-10-24', item: [
-      {ic: '🔤', j: 'Huruf mudah dibaca & kontras tinggi', d: 'Sakelar di sampul, panel Daftar Isi, dan tombol Aa: huruf ramah disleksia dengan jarak lebih lega, serta warna hitam-putih tegas bagi yang penglihatannya kurang jelas.'}
+      {ic: '🔤', j: 'Huruf mudah dibaca & kontras tinggi', d: 'Sakelar di tombol Aa Akses: huruf ramah disleksia dengan jarak lebih lega, serta warna hitam-putih tegas bagi yang penglihatannya kurang jelas.'}
     ]},
     {tgl: '2026-10-14', item: [
       {ic: '🚗', j: 'Simulasi Ujian Praktik Mobil (SIM A)', d: 'Coba jalur sempit, slalom, parkir seri, parkir paralel, dan tanjakan seperti di lapangan uji.', go: 'b5-3-1', l: 'Buka B.13.1'},
@@ -5203,8 +5245,6 @@ function chooser(){
 ['#chBerlaku','#chGol','#chPref'].forEach(s => $(s).addEventListener('change', chooser));
 chooser();
 $$('.bars').forEach(b => b.style.setProperty('--max', b.dataset.max));
-$('#covPages').textContent = pages.length;
-$('#covQuiz').textContent = BANK.length;
 
 /* ---------------- D.7 FAQ acak (sumber: Perpol 5/2021 jo. Perpol 2/2023) ---------------- */
 const FAQ = [
@@ -5314,7 +5354,7 @@ const SYN = {
 };
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 function pageText(p){
-  if (!p._txt) { const c = p.cloneNode(true); c.querySelectorAll('script,style,svg,.confid,.pfoot,.pact').forEach(x => x.remove()); p._txt = c.textContent.replace(/\s+/g, ' ').trim(); }
+  if (!p._txt) { const c = p.cloneNode(true); c.querySelectorAll('script,style,svg,.confid,.pfoot,.pact,.noprint,.ph .code,.ph .grp').forEach(x => x.remove()); c.querySelectorAll('p,h2,h3,h4,li,td,th,div,summary,small,button,label,option,figcaption,br,.code,.grp,.chip,.wt').forEach(x => x.after(' ')); p._txt = c.textContent.replace(/\s+/g, ' ').trim(); }
   return p._txt;
 }
 function searchBook(q){
@@ -5443,7 +5483,7 @@ function ttsNext(){
 function ttsSet(on){
   ttsOn = on;
   $$('[data-listen]').concat([$('#btnListen')]).forEach(b => b.setAttribute('aria-pressed', on));
-  $('#btnListenT').textContent = on ? 'Berhenti' : 'Dengarkan';
+  $('#btnListen').hidden = !on;
   $$('[data-listen]').forEach(b => { b.title = on ? 'Berhenti' : 'Dengarkan'; b.querySelector('span').textContent = on ? 'Berhenti' : 'Dengarkan'; });
 }
 function ttsStart(){
@@ -5506,14 +5546,13 @@ const shareText = p => p.dataset.share || SHARE[p.dataset.id] || (short(p) + ' �
 pages.forEach(p => {
   const bar = document.createElement('div'); bar.className = 'pact noprint';
   const msg = `${shareText(p)}: ${pageUrl(p)}`;
-  bar.innerHTML = (TTS ? `<button type="button" data-listen aria-pressed="false" title="Dengarkan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="sr">Dengarkan</span></button>` : '') +
-    `<a class="wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-share-wa title="Bagikan ke WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/><path d="M8.5 11h7M8.5 14h4"/></svg><span class="sr">WhatsApp</span></a>` +
+  bar.innerHTML = `<a class="wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-share-wa title="Bagikan ke WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/><path d="M8.5 11h7M8.5 14h4"/></svg><span class="sr">WhatsApp</span></a>` +
     `<button type="button" data-copy title="Salin tautan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.200-1.200"/></svg><span class="sr">Salin tautan</span></button>` +
     (navigator.share ? `<button type="button" data-nshare title="Bagikan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span class="sr">Bagikan</span></button>` : '');
   const anchor = p.querySelector('.ph') || p.querySelector('.cover');
   anchor.after(bar);
 });
-if (!TTS) { $('#btnListen').hidden = true; $$('[data-listen]').forEach(b => b.hidden = true); }
+if (!TTS) { $$('[data-listen]').forEach(b => b.hidden = true); }
 document.addEventListener('click', e => {
   const p = pages[cur];
   if (e.target.closest('[data-listen]')) ttsToggle();
@@ -6630,7 +6669,6 @@ $$('#gedung .seg button').forEach(b => b.onclick = () => {
   tampil();
 })();
 
-$('#covTools').textContent = $$('.widget').length;
 
 /* ---------------- start ---------------- */
 buildToc();
