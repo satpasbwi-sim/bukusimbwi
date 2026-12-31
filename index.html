@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="versi-buku" content="202612311733">
+<meta name="versi-buku" content="202612311758">
 <!-- Pengaman: halaman hanya boleh memuat/mengirim data ke sumber yang tercantum di sini -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://satpasbwi.goatcounter.com; connect-src 'self' https://satpasbwi.goatcounter.com https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.googleusercontent.com; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>Buku Digital SIM Banyuwangi</title>
@@ -353,7 +353,8 @@ blockquote.maklumat{margin:0 0 22px;padding:30px clamp(20px,4.5vw,44px);border-r
 .cover h2 small{display:block;font-size:.5em;font-weight:500;line-height:1.2;letter-spacing:0;color:var(--muted);margin-top:.35em}
 .cov-txt>p{color:var(--muted);max-width:46ch;font-size:1.12rem;line-height:1.5}
 .cover .cbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.cover .cbtn .btn{flex:1 1 auto;min-height:52px;font-size:1.06rem}
+.cover .cbtn [data-wiz]{flex-basis:100%}
+.cover .cbtn .btn{flex-grow:1;min-height:52px;font-size:1.06rem}
 .cov-foto{position:relative;margin:0;aspect-ratio:768/534;border-radius:var(--radius);overflow:hidden;background:var(--surface-2)}
 .cov-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 90%}
 .sapa-st{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:10px;background:var(--surface);color:var(--ink);font-size:.98rem;font-weight:600;text-decoration:none}
@@ -364,7 +365,7 @@ blockquote.maklumat{margin:0 0 22px;padding:30px clamp(20px,4.5vw,44px);border-r
 /* papan petunjuk */
 .papan{grid-column:1/-1;background:var(--rambu);color:#fff;border-radius:18px;padding:24px 26px 14px;box-shadow:inset 0 0 0 5px var(--rambu),inset 0 0 0 7.5px #fff}
 .papan h3{color:#fff;margin:0 0 8px;padding:0 10px;font-size:1.7rem}
-.papan ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:28px}
+.papan ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:28px}
 .papan a{display:grid;grid-template-columns:3.5rem minmax(0,1fr) 26px;gap:14px;align-items:center;padding:11px 10px;border-radius:10px;color:#fff;text-decoration:none;line-height:1.25}
 .papan a:hover{background:var(--rambu-2)}
 .papan .k{border:1.5px solid #fff;border-radius:6px;text-align:center;padding:4px 0;font-family:var(--font-display);font-weight:600;font-variant-numeric:tabular-nums}
@@ -372,6 +373,20 @@ blockquote.maklumat{margin:0 0 22px;padding:30px clamp(20px,4.5vw,44px);border-r
 .papan small{display:block;font-size:.96rem;color:#dbe8f8}
 .papan svg{width:26px;height:26px;transition:transform .18s}
 .papan a:hover svg{transform:translateX(4px)}
+.akses{grid-column:1/-1}
+.akses h3{margin:4px 0 12px}
+.akses-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.akses-grid button{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);font-weight:600;font-size:1.05rem;line-height:1.2;text-align:left}
+.akses-grid button:hover{background:var(--brand-soft)}
+.akses-grid [hidden]{display:none}
+.akses-grid svg,.akses-grid b{flex:none;width:28px;color:var(--brand)}
+.akses-grid svg{height:28px}
+.akses-grid b{font-size:1.25rem;font-weight:700;text-align:center}
+.akses-grid [aria-checked="true"],.akses-grid [aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.akses-grid [aria-checked="true"]::after{content:"Aktif";margin-left:auto;color:var(--brand);font-size:.92rem}
+@media (max-width:760px){.akses-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.akses-grid button{flex-direction:column;align-items:flex-start;justify-content:center;padding:12px;gap:5px;font-size:1rem}.akses-grid b{text-align:left}.akses-grid [aria-checked="true"]::after{margin:0}}
+.tampil-isi{display:grid;gap:6px;padding:0 16px 12px}
+.tampil-isi .inti-sw{justify-content:space-between;text-align:left}
 .cov-kaki{grid-column:1/-1;display:grid;gap:10px;color:var(--muted)}
 .cfeat{display:flex;flex-wrap:wrap;gap:4px 26px}
 .cfeat b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;margin-right:.3em}
@@ -413,6 +428,7 @@ blockquote.maklumat{margin:0 0 22px;padding:30px clamp(20px,4.5vw,44px);border-r
 .lb .x{position:fixed;top:12px;right:12px;z-index:61}
 .lb .hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);color:#fff;font-size:.82rem;opacity:.7;background:rgba(0,0,0,.5);padding:4px 12px;border-radius:99px}
 
+@media (max-width:900px){.topbar .lebar{display:none}}
 @media (max-width:640px){
   :root{--bar:56px}
   .hide-sm{display:none}
@@ -1045,7 +1061,6 @@ mark.hl{background:#ffe066;color:#1b1400;border-radius:3px;padding:0 2px}
   .alurctl #alurPlay{grid-column:1/-1}
 }
 /* Kartu Komunikasi Tanpa Suara (Teman Tuli & Wicara) */
-.kom-kaki{padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .kom-drawer-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:1.5px solid var(--brand);background:var(--brand-soft);color:var(--ink);border-radius:12px;padding:7px 12px;font:inherit;font-size:.82rem;font-weight:700;text-align:left}
 .kom-drawer-btn small{font-weight:500;color:var(--muted)}
 .kom-drawer-btn:hover{border-color:var(--accent)}
@@ -1130,14 +1145,18 @@ body:has(.page[data-id="sampul"].active) .rottip{display:none}
   <div class="t"><b id="curTitle">Buku Digital Interaktif Layanan SIM</b><span>Satpas Polresta Banyuwangi</span></div>
   <button class="ib" id="btnSearch" aria-label="Cari di buku" title="Cari (tekan /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="hide-sm">Cari</span></button>
   <button class="ib" id="btnListen" aria-label="Dengarkan halaman ini" aria-pressed="false" title="Dengarkan (baca suara)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="hide-sm" id="btnListenT">Dengarkan</span></button>
+  <button class="ib lebar" data-huruf="-1" aria-label="Perkecil huruf" title="Perkecil huruf">A−</button>
+  <button class="ib lebar" data-huruf="1" aria-label="Perbesar huruf" title="Perbesar huruf">A+</button>
+  <button class="ib lebar" data-tema aria-label="Ganti tema terang/gelap" title="Ganti tema terang/gelap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   <button class="ib" id="btnTampil" aria-label="Tampilan: ukuran huruf, tema, kontras" aria-expanded="false" aria-controls="tampil" title="Ukuran huruf, tema &amp; kontras"><b aria-hidden="true">Aa</b><span class="hide-sm">Tampilan</span></button>
   <button class="ib" id="btnPrint" aria-label="Cetak seluruh buku" title="Cetak / simpan PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg><span class="hide-sm">Cetak</span></button>
 </header>
 <div class="tampil noprint" id="tampil" role="group" aria-label="Tampilan baca" hidden>
-  <div class="ukur"><button type="button" class="ib" id="fsDown" aria-label="Perkecil huruf">A− Perkecil</button><button type="button" class="ib" id="fsUp" aria-label="Perbesar huruf">A+ Perbesar</button></div>
-  <button type="button" class="ib" id="btnTheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Ganti tema terang/gelap</button>
-  <button type="button" class="inti-sw" id="swDis" role="switch" aria-checked="false" title="Huruf Lexend, jarak huruf & baris lebih lega, latar krem"><span><span aria-hidden="true">🔤</span> Huruf mudah dibaca <small>(disleksia)</small></span><i aria-hidden="true"></i></button>
-  <button type="button" class="inti-sw" id="swKon" role="switch" aria-checked="false" title="Warna hitam-putih tegas, garis tepi tebal, tautan bergaris bawah"><span><span aria-hidden="true">🌓</span> Kontras tinggi <small>(penglihatan kurang)</small></span><i aria-hidden="true"></i></button>
+  <div class="ukur"><button type="button" class="ib" id="fsDown" data-huruf="-1" aria-label="Perkecil huruf">A− Perkecil</button><button type="button" class="ib" id="fsUp" data-huruf="1" aria-label="Perbesar huruf">A+ Perbesar</button></div>
+  <button type="button" class="ib" id="btnTheme" data-tema><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Ganti tema terang/gelap</button>
+  <button type="button" class="inti-sw" id="swDis" data-sakelar="disleksia" role="switch" aria-checked="false" title="Huruf Lexend, jarak huruf & baris lebih lega, latar krem"><span><span aria-hidden="true">🔤</span> Huruf mudah dibaca <small>(disleksia)</small></span><i aria-hidden="true"></i></button>
+  <button type="button" class="inti-sw" id="swKon" data-sakelar="kontras" role="switch" aria-checked="false" title="Warna hitam-putih tegas, garis tepi tebal, tautan bergaris bawah"><span><span aria-hidden="true">🌓</span> Kontras tinggi <small>(penglihatan kurang)</small></span><i aria-hidden="true"></i></button>
+  <button type="button" class="kom-drawer-btn" data-kom><span><span aria-hidden="true">💬</span> Komunikasi Tanpa Suara <small>(Teman Tuli)</small></span></button>
 </div>
 <div class="progress"><i id="prog"></i></div>
 <div class="rottip noprint" id="rotTip" role="region" aria-label="Tips tampilan" hidden><span>📱 <b>Tips:</b> putar HP ke posisi <b>mendatar (landscape)</b> untuk melihat poster &amp; tabel lebih lebar.</span><button type="button" id="rotTipX" aria-label="Tutup tips">✕</button></div>
@@ -1195,10 +1214,14 @@ body:has(.page[data-id="sampul"].active) .rottip{display:none}
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Daftar isi">
   <header><b>Daftar Isi</b><button class="ib efek" id="btnEfek" aria-pressed="true" title="Suara &amp; getar saat berinteraksi">🔔<span class="hide-sm"> Suara</span><span class="sr"> &amp; getar</span></button><button class="ib" id="btnClose" aria-label="Tutup">✕</button></header>
+  <div class="tampil-isi" role="group" aria-label="Bantuan akses">
+    <button type="button" class="inti-sw" data-sakelar="disleksia" role="switch" aria-checked="false" title="Huruf Lexend, jarak huruf & baris lebih lega, latar krem"><span><span aria-hidden="true">🔤</span> Huruf mudah dibaca <small>(disleksia)</small></span><i aria-hidden="true"></i></button>
+    <button type="button" class="inti-sw" data-sakelar="kontras" role="switch" aria-checked="false" title="Warna hitam-putih tegas, garis tepi tebal, tautan bergaris bawah"><span><span aria-hidden="true">🌓</span> Kontras tinggi <small>(penglihatan kurang)</small></span><i aria-hidden="true"></i></button>
+    <button type="button" class="kom-drawer-btn" data-kom><span><span aria-hidden="true">💬</span> Komunikasi Tanpa Suara <small>(Teman Tuli)</small></span></button>
+  </div>
   <div class="search"><input type="text" id="q" placeholder="Cari topik… (mis. tarif, psikologi, poin)" autocomplete="off"></div>
   <div class="sres toc" id="sres" hidden></div>
   <nav class="toc" id="toc"></nav>
-  <div class="kom-kaki"><button type="button" class="kom-drawer-btn" data-kom><span><span aria-hidden="true">💬</span> Komunikasi Tanpa Suara <small>(Teman Tuli)</small></span></button></div>
 </aside>
 
 <main id="book">
@@ -1217,6 +1240,7 @@ body:has(.page[data-id="sampul"].active) .rottip{display:none}
         <div class="cbtn noprint">
           <button type="button" class="btn" data-wiz>SIM apa yang saya butuhkan?</button>
           <button type="button" class="btn ghost" data-go="daftar-isi">Buka Daftar Isi</button>
+          <button type="button" class="btn ghost" data-go="kata-pengantar">Mulai Membaca</button>
         </div>
       </div>
       <figure class="cov-foto"><img src="img/sampul-latar.webp" alt="Gedung Satpas Polresta Banyuwangi tampak depan" width="768" height="534"><a href="#C.2" data-go="c1-1" class="sapa-st" id="sapaSt" hidden></a></figure>
@@ -1227,12 +1251,25 @@ body:has(.page[data-id="sampul"].active) .rottip{display:none}
           <li><a href="#B.9" data-go="b6"><span class="k">B.9</span><span><b>Perpanjangan SIM</b><small>Sebelum masa berlaku habis</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
           <li><a href="#B.10" data-go="b6-1"><span class="k">B.10</span><span><b>SIM hilang atau rusak</b><small>Cara mengurus penggantinya</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
           <li><a href="#B.11" data-go="b7"><span class="k">B.11</span><span><b>Naik golongan</b><small>Misalnya A ke BI, atau C ke CI</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="#B.18" data-go="b15"><span class="k">B.18</span><span><b>Layanan disabilitas</b><small>Pendampingan SIM D dan DI (SIBABA)</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
           <li><a href="#D.3" data-go="c3"><span class="k">D.3</span><span><b>Biaya resmi</b><small>Hitung tarif PNBP</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
           <li><a href="#C.2" data-go="c1-1"><span class="k">C.2</span><span><b>Jam layanan</b><small>Dan perkiraan keramaian</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
           <li><a href="#B.16" data-go="b13"><span class="k">B.16</span><span><b>SIM Keliling</b><small>Jadwal bus SIM JEMPOL</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
           <li><a href="#B.12" data-go="b5-1"><span class="k">B.12</span><span><b>Latihan ujian teori</b><small>Simulasi soal E-AVIS</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="#C.7" data-go="c-p3k"><span class="k">C.7</span><span><b>Pertolongan pertama</b><small>Langkah saat ada kecelakaan</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
         </ul>
       </nav>
+      <section class="akses noprint" aria-labelledby="aksesT">
+        <h3 id="aksesT">Bantuan akses dan disabilitas</h3>
+        <div class="akses-grid">
+          <button type="button" data-listen aria-pressed="false" title="Dengarkan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Dengarkan</span></button>
+          <button type="button" data-kom><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/><path d="M8.500 11h7M8.500 14h4"/></svg><span>Komunikasi tanpa suara</span></button>
+          <button type="button" role="switch" aria-checked="false" data-sakelar="disleksia"><b aria-hidden="true">Aa</b><span>Huruf mudah dibaca</span></button>
+          <button type="button" role="switch" aria-checked="false" data-sakelar="kontras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg><span>Kontras tinggi</span></button>
+          <button type="button" data-huruf="1"><b aria-hidden="true">A+</b><span>Perbesar huruf</span></button>
+          <button type="button" data-huruf="-1"><b aria-hidden="true">A−</b><span>Perkecil huruf</span></button>
+        </div>
+      </section>
       <div class="cov-kaki">
       <div class="cfeat">
         <div><b id="covPages">31</b><span>halaman materi</span></div>
@@ -1293,7 +1330,7 @@ body:has(.page[data-id="sampul"].active) .rottip{display:none}
         <li>Klik gambar poster untuk memperbesar; klik sekali lagi untuk zoom.</li>
         <li>Bagian bertanda <span class="chip">INTERAKTIF</span> berisi kalkulator, pengecek, dan kuis yang bisa dicoba langsung.</li>
         <li>Tombol <b>Aa</b> (kanan atas) berisi ukuran huruf dan tema terang/gelap; tombol <b>Cetak</b> mencetak/menyimpan seluruh buku sebagai PDF.</li>
-        <li>Sakelar <b>🔤 Huruf mudah dibaca</b> (ramah disleksia) dan <b>🌓 Kontras tinggi</b> (untuk penglihatan kurang jelas) juga ada di tombol <b>Aa</b>.</li>
+        <li>Sakelar <b>🔤 Huruf mudah dibaca</b> (ramah disleksia) dan <b>🌓 Kontras tinggi</b> (untuk penglihatan kurang jelas) ada di sampul, di bagian atas panel <b>Daftar Isi</b>, dan di tombol <b>Aa</b>.</li>
       </ul>
     </div>
   </div>
@@ -3684,10 +3721,11 @@ function esc(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'
 const root = document.documentElement;
 let theme = store.get('sim-book-theme', null);
 if (theme) root.dataset.theme = theme;
-$('#btnTheme').onclick = () => {
+const gantiTema = () => {
   const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   root.dataset.theme = dark ? 'light' : 'dark'; store.set('sim-book-theme', root.dataset.theme);
 };
+$$('[data-tema]').forEach(b => b.onclick = gantiTema);
 let fs = store.get('sim-book-fs', 16);
 const setFs = v => { fs = Math.max(13, Math.min(22, v)); root.style.setProperty('--fs', fs + 'px'); store.set('sim-book-fs', fs); };
 setFs(fs);
@@ -3695,23 +3733,23 @@ setFs(fs);
 const tpl = $('#tampil'), bTpl = $('#btnTampil');
 const bukaTampil = on => { tpl.hidden = !on; bTpl.setAttribute('aria-expanded', on); };
 bTpl.onclick = () => bukaTampil(tpl.hidden);
-document.addEventListener('click', e => { if (!tpl.hidden && !e.target.closest('#tampil,#btnTampil')) bukaTampil(false); });
+document.addEventListener('click', e => { if (!tpl.hidden && (!e.target.closest('#tampil,#btnTampil') || e.target.closest('[data-kom]'))) bukaTampil(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !tpl.hidden) { bukaTampil(false); bTpl.focus(); } });
-$('#fsUp').onclick = () => setFs(fs + 1); $('#fsDown').onclick = () => setFs(fs - 1);
+$$('[data-huruf]').forEach(b => b.onclick = () => setFs(fs + +b.dataset.huruf));
 // tampilan baca: huruf ramah disleksia (Lexend, dimuat hanya bila dinyalakan) & kontras tinggi
-const sakelar = (id, kunci, attr, nyala) => {
-  const btn = $(id);
-  const set = on => { if (on) root.setAttribute(attr, ''); else root.removeAttribute(attr); btn.setAttribute('aria-checked', on); store.set(kunci, on); if (on && nyala) nyala(); };
+const sakelar = (nama, kunci, attr, nyala) => {
+  const btns = $$(`[data-sakelar="${nama}"]`);   // ada di sampul, panel Daftar Isi, dan tombol Aa
+  const set = on => { if (on) root.setAttribute(attr, ''); else root.removeAttribute(attr); btns.forEach(b => b.setAttribute('aria-checked', on)); store.set(kunci, on); if (on && nyala) nyala(); };
   set(store.get(kunci, false));
-  btn.onclick = () => set(!root.hasAttribute(attr));
+  btns.forEach(b => b.onclick = () => set(!root.hasAttribute(attr)));
 };
-sakelar('#swDis', 'sim-book-disleksia', 'data-disleksia', () => {
+sakelar('disleksia', 'sim-book-disleksia', 'data-disleksia', () => {
   if ($('#fontLexend')) return;
   const l = document.createElement('link');
   l.id = 'fontLexend'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap';
   document.head.appendChild(l);
 });
-sakelar('#swKon', 'sim-book-kontras', 'data-kontras');
+sakelar('kontras', 'sim-book-kontras', 'data-kontras');
 // efek suara halus (dibuat langsung oleh browser, tanpa file MP3) & getaran HP; bisa dimatikan di panel Daftar Isi
 const Efek = (() => {
   let on = store.get('sim-efek', true), ctx = null;
@@ -4130,7 +4168,7 @@ renderCk();
 (function(){
   const BARU = [
     {tgl: '2026-12-31', item: [
-      {ic: '🛣️', j: 'Wajah baru buku: rapi seperti rambu petunjuk jalan', d: 'Sampul kini langsung menunjukkan layanan yang paling dicari, huruf lebih besar, dan ukuran huruf, tema, serta kontras terkumpul di tombol Aa di kanan atas. Di komputer, daftar isi selalu tampil di sisi kiri.', go: 'sampul', l: 'Lihat sampul'}
+      {ic: '🛣️', j: 'Wajah baru buku: rapi seperti rambu petunjuk jalan', d: 'Sampul kini langsung menunjukkan layanan yang paling dicari, huruf lebih besar, dan bantuan akses (dengarkan, komunikasi tanpa suara, huruf mudah dibaca, kontras tinggi, ukuran huruf) tersedia langsung di sampul. Di komputer, daftar isi selalu tampil di sisi kiri.', go: 'sampul', l: 'Lihat sampul'}
     ]},
     {tgl: '2026-12-01', item: [
       {ic: '✨', j: 'Tampilan baru yang lebih elegan dan modern', d: 'Sampul depan, Daftar Isi bergaya majalah digital, kepala halaman bergaya elegan, kartu materi, dan bilah navigasi kini tampil lebih rapi, mewah, dan nyaman dibaca di HP maupun komputer.', go: 'daftar-isi', l: 'Lihat Daftar Isi'}
@@ -4154,7 +4192,7 @@ renderCk();
       {ic: '⚠️', j: 'Titik rawan lalu lintas Banyuwangi', d: 'Lokasi rawan kecelakaan, rawan kemacetan, rawan pelanggaran, dan blackspot Jembatan Tambong (Pakistaji), lengkap dengan tips berkendara dan petunjuk arah Google Maps.', go: 'c-rawan', l: 'Buka C.6'}
     ]},
     {tgl: '2026-10-24', item: [
-      {ic: '🔤', j: 'Huruf mudah dibaca & kontras tinggi', d: 'Sakelar di tombol Aa (kanan atas): huruf ramah disleksia dengan jarak lebih lega, serta warna hitam-putih tegas bagi yang penglihatannya kurang jelas.'}
+      {ic: '🔤', j: 'Huruf mudah dibaca & kontras tinggi', d: 'Sakelar di sampul, panel Daftar Isi, dan tombol Aa: huruf ramah disleksia dengan jarak lebih lega, serta warna hitam-putih tegas bagi yang penglihatannya kurang jelas.'}
     ]},
     {tgl: '2026-10-14', item: [
       {ic: '🚗', j: 'Simulasi Ujian Praktik Mobil (SIM A)', d: 'Coba jalur sempit, slalom, parkir seri, parkir paralel, dan tanjakan seperti di lapangan uji.', go: 'b5-3-1', l: 'Buka B.13.1'},
@@ -5475,7 +5513,7 @@ pages.forEach(p => {
   const anchor = p.querySelector('.ph') || p.querySelector('.cover');
   anchor.after(bar);
 });
-if (!TTS) $('#btnListen').hidden = true;
+if (!TTS) { $('#btnListen').hidden = true; $$('[data-listen]').forEach(b => b.hidden = true); }
 document.addEventListener('click', e => {
   const p = pages[cur];
   if (e.target.closest('[data-listen]')) ttsToggle();
