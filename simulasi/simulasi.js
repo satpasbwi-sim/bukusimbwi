@@ -56,7 +56,7 @@ const U_ORANG = { kiri: -1.2, tengah: -0.35, kanan: 1.2 }, U_KEND = { kiri: -0.7
     const items = (a.h || []).map(h => {
       const m = /^([a-z_]+)(?:\/([\w]+))?@(\w+):(\w+)$/.exec(h) || [];
       const U = ORANG.test(m[1]) ? U_ORANG : TEPI.test(m[1]) ? U_TEPI : U_KEND;
-      return { t: m[1], v: m[2], u: U[m[3]] ?? -0.5, z: Z[m[4]] ?? 3, pos: m[3] };
+      return { t: m[1], v: m[2], u: m[3] in U ? U[m[3]] : -0.5, z: m[4] in Z ? Z[m[4]] : 3, pos: m[3] };
     }).sort((p, q) => q.z - p.z);
     for (const it of items) s += sprite(it, at, P, strip);
     if (a.k === 'truk' && items.some(i => i.t === 'sepeda')) s += '<path d="M300 268 Q200 228 80 214" stroke="#e74c3c" stroke-width="6" stroke-dasharray="14 10" fill="none"/><path d="M300 268 Q200 228 80 214 L60 230 Q190 248 240 268Z" fill="#e74c3c" opacity=".25"/><text x="112" y="186" font-size="15" font-weight="800" fill="#c0392b" font-family="Arial">lintasan roda belakang</text>';

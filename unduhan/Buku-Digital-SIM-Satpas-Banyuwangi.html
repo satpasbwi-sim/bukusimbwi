@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="versi-buku" content="202612312049">
+<meta name="versi-buku" content="202612312202">
 <!-- Pengaman: halaman hanya boleh memuat/mengirim data ke sumber yang tercantum di sini -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://satpasbwi.goatcounter.com; connect-src 'self' https://satpasbwi.goatcounter.com https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.googleusercontent.com; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>Buku Digital SIM Banyuwangi</title>
@@ -1024,6 +1024,9 @@ mark.hl{background:#ffe066;color:#1b1400;border-radius:3px;padding:0 2px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media (max-width:480px){#btnPrint{display:none}}
 
+/* skrip buku tidak bisa berjalan: semua halaman ditampilkan memanjang */
+.gagal .page{display:block!important;animation:none!important;margin-bottom:24px}
+.gagal .topbar,.gagal .progress,.gagal .nav,.gagal .jalan,.gagal .drawer,.gagal .pact{display:none!important}
 /* print = cetak seluruh buku */
 @media print{
   .topbar,.jalan,.progress,.nav,.drawer,.scrim,.lb,.noprint,.pact,.sdlg,.toast{display:none!important}
@@ -1171,7 +1174,18 @@ input[type=search]::-webkit-search-cancel-button{display:none}
   .lb .hint{display:none}
 }
 </style>
+<noscript><style>.page{display:block!important}.topbar,.progress,.nav,.jalan,.drawer,.pact{display:none!important}</style></noscript>
 <script>
+/* Jaring pengaman: bila skrip buku tidak bisa berjalan (HP/browser lama), semua halaman ditampilkan memanjang agar
+   isinya tetap bisa dibaca. Tulis bagian ini dengan JavaScript lama saja (var, function). */
+window.addEventListener('DOMContentLoaded', function () {
+  if (window.BUKU_SIAP) return;
+  document.documentElement.className = 'gagal';
+  var d = document.createElement('div');
+  d.id = 'gagalMuat'; d.className = 'note warn';
+  d.innerHTML = '<b>Tampilan sederhana</b>Browser di HP ini tidak dapat menjalankan semua fitur buku. Semua halaman tetap bisa dibaca dengan menggulir ke bawah. Agar lengkap, perbarui browser atau sistem HP Anda. Info layanan: WhatsApp <a href="https://wa.me/6285233900100">0852-3390-0100</a>.';
+  var m = document.getElementsByTagName('main')[0]; m.insertBefore(d, m.firstChild);
+});
 if (location.hash.length > 1 && !/^#sampul$/i.test(location.hash)) document.documentElement.classList.add('tuju');
 /* Pastikan pembaca selalu mendapat versi buku terbaru, tanpa menunggu internet saat membuka.
    Buku langsung tampil dari salinan di HP (lihat sw.js). Sementara itu versi.txt (< 1 KB, dibuat oleh
@@ -1180,22 +1194,32 @@ if (location.hash.length > 1 && !/^#sampul$/i.test(location.hash)) document.docu
 (function () {
   if (!/^https?:$/.test(location.protocol) || !window.fetch) return;
   const kini = (document.querySelector('meta[name="versi-buku"]') || {}).content;
-  let disentuh = false;
+  let disentuh = false, diisi = false, sejak = 0;
   ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (n) { addEventListener(n, function () { disentuh = true; }, { capture: true, passive: true }); });
-  addEventListener('load', function () {
+  addEventListener('input', function () { diisi = true; }, true);
+  // tiap versi hanya memuat ulang sekali per kunci, supaya tidak berulang bila HP gagal menyimpan salinan baru
+  function cek(kunci, boleh) {
     fetch('versi.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
       const server = (t.match(/^\d{12}$/m) || [])[0];
       if (!server || server === kini) return;
-      try { if (sessionStorage.getItem('versi-dimuat') === server) return; } catch (e) { return; }
+      try { if (sessionStorage.getItem(kunci) === server) return; } catch (e) { return; }
       return fetch(location.pathname, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
         if (h.indexOf('name="versi-buku" content="' + server + '"') < 0) return; // server belum selesai memperbarui
-        sessionStorage.setItem('versi-dimuat', server);
-        if (!disentuh) return location.reload();
+        sessionStorage.setItem(kunci, server);
+        if (boleh()) return location.reload();
         const el = document.getElementById('toast');
         el.textContent = 'Versi terbaru sudah siap dan tampil saat buku dibuka lagi.';
         el.classList.add('on'); setTimeout(function () { el.classList.remove('on'); }, 5000);
       });
     }).catch(function () {});
+  }
+  addEventListener('load', function () { cek('versi-dimuat', function () { return !disentuh; }); });
+  // aplikasi yang ditinggal lama di latar belakang tidak dimuat ulang oleh HP, jadi dicek saat dibuka lagi;
+  // tidak dimuat ulang bila pembaca pernah mengisi sesuatu atau sedang mengerjakan simulasi
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { sejak = Date.now(); disentuh = false; return; }
+    if (!sejak || Date.now() - sejak < 18e5) return;
+    cek('versi-lanjut', function () { return !diisi && !disentuh && !document.querySelector('.simx.on'); });
   });
 })();
 </script>
@@ -3710,11 +3734,12 @@ function short(p){ return p.dataset.code ? p.dataset.code + ' ' + p.dataset.titl
 const slug = p => p.dataset.code || p.dataset.id;
 // cocokkan alamat: id lama (mis. #b13) tetap berlaku, lalu kode halaman (#B.16, #b.16, #B16)
 function findPage(h){
-  h = decodeURIComponent(String(h || '').replace(/^#/, ''));
+  h = String(h || '').replace(/^#/, '');
+  try { h = decodeURIComponent(h); } catch (e) {} // tautan rusak (mis. #100%) tidak boleh menghentikan buku
   if (!h) return -1;
   if (/^c\.?1\.1$/i.test(h)) h = 'c1-1'; // alamat lama sebelum C.1.1 menjadi C.2
   let i = pages.findIndex(p => p.dataset.id === h);
-  if (i < 0) { const k = h.toUpperCase().replace(/^([A-D])\.?(\d+)$/, '$1.$2'); i = pages.findIndex(p => p.dataset.code === k && /\./.test(k)); }
+  if (i < 0) { const k = h.toUpperCase().replace(/[^A-Z0-9]+$/, '').replace(/^([A-D])\.?(\d+)$/, '$1.$2'); i = pages.findIndex(p => p.dataset.code === k && /\./.test(k)); }
   return i;
 }
 function goId(id){ const i = pages.findIndex(p => p.dataset.id === id); if (i >= 0) go(i); }
@@ -5510,7 +5535,7 @@ function pageSpeech(p, lang = 'id'){
     .replace(/\s*→\s*(?=[.!?]|$)/g, '').replace(/→/g, W.then ? `, ${W.then} ` : ', ').replace(/(\d)\s?–\s?(\d)/g, W.to === '-' ? '$1-$2' : `$1 ${W.to} $2`).replace(/[–—]/g, ', ').replace(/[·•|]/g, ', ').replace(/\s*,(\s*,)+/g, ',');
   const sents = [];
   c.textContent.split(/\n+/).map(s => s.replace(/\s+/g, ' ').replace(/\s+([,.;:!?])/g, '$1').replace(/^[,\s]+|[,\s]+$/g, '')).filter(s => s.length > 1)
-    .forEach(l => { if (!/[.!?:;]$/.test(l)) l += '.'; l.split(/(?<=[.!?;:])\s+/).forEach(s => sents.push(s)); });
+    .forEach(l => { if (!/[.!?:;]$/.test(l)) l += '.'; l.replace(/([.!?;:])\s+/g, '$1\n').split('\n').forEach(s => sents.push(s)); });
   const out = [];
   sents.forEach(s => { if (out.length && out[out.length - 1].length + s.length < 220) out[out.length - 1] += ' ' + s; else out.push(s); });
   return out.map(say);
@@ -6098,7 +6123,7 @@ $$('#gedung .seg button').forEach(b => b.onclick = () => {
   function mulaiMateri(i){
     const m = M[i];
     st.m = i; st.p = -1; st.selesaiFase = true; st.gigi = 'N'; st.hb = false; st.v = 0; st.spionOk = true; st.proc = null; st.rb0 = null; st.lim = false;
-    st.sb = m.sb ?? SB;
+    st.sb = m.sb == null ? SB : m.sb;
     const rx = m.pose.x - Math.cos(m.pose.a) * st.sb, ry = m.pose.y - Math.sin(m.pose.a) * st.sb;
     st.path = jalur([[rx - Math.cos(m.pose.a) * 3, ry - Math.sin(m.pose.a) * 3], [rx, ry]]); st.s = 3; st.c0 = m.pose; st.mundur = false; st.lewat = false; st.kurang = false;
     cam = null; kendali(true); tampilGigi();
@@ -6653,11 +6678,13 @@ $$('#gedung .seg button').forEach(b => b.onclick = () => {
       ${bln.length > 1 ? `<h4 style="margin:12px 0 4px">IKM per bulan</h4><div class="bars">${bln.map(b => `<div class="b"><span>${new Date(b.b + '-01T00:00:00').toLocaleDateString('id-ID', {month:'short', year:'2-digit'})}</span><i style="--v:${b.ikm.toFixed(1)};--max:100"></i><em>${fmt(b.ikm, 1)}</em></div>`).join('')}</div>` : ''}
       ${prof(r.per && r.per.perlu, 'Keperluan')}${prof(r.per && r.per.usia, 'Usia')}${prof(r.per && r.per.jk, 'Jenis kelamin')}`;
   }
+  // server yang tidak menjawab dihentikan setelah batas waktu
+  const ambilBatas = (url, opsi, ms) => { const c = new AbortController(), w = setTimeout(() => c.abort(), ms); return fetch(url, {...opsi, signal: c.signal}).then(r => r.json()).finally(() => clearTimeout(w)); };
   function loadRes(){
     if (!CONFIG.ikmUrl) { box.innerHTML = head + '<p class="small" style="margin:0">Hasil survei akan tampil di sini setelah server survei diaktifkan oleh admin Satpas.</p>'; return; }
     box.innerHTML = head + '<p class="small muted" style="margin:0">Memuat hasil survei…</p>';
-    fetch(CONFIG.ikmUrl + (CONFIG.ikmUrl.includes('?') ? '&' : '?') + 'aksi=hasil&t=' + Date.now(), {cache:'no-store'})
-      .then(r => r.json()).then(renderRes)
+    ambilBatas(CONFIG.ikmUrl + (CONFIG.ikmUrl.includes('?') ? '&' : '?') + 'aksi=hasil&t=' + Date.now(), {cache:'no-store'}, 20000)
+      .then(renderRes)
       .catch(() => { box.innerHTML = head + '<p class="small" style="margin:0">Hasil survei belum dapat dimuat (periksa koneksi internet). <button class="btn sm ghost" type="button" id="ikmRetry">Coba lagi</button></p>'; $('#ikmRetry').onclick = loadRes; });
   }
   pageHooks.push(p => { if (p.dataset.id === 'c10') loadRes(); });
@@ -6674,8 +6701,8 @@ $$('#gedung .seg button').forEach(b => b.onclick = () => {
     if (!CONFIG.ikmUrl) { out.innerHTML = 'ℹ️ Survei online belum diaktifkan oleh admin. Sementara itu, sampaikan masukan melalui <a href="#b10" data-go="b10">saluran pengaduan (B.5)</a>.'; return; }
     const data = {jk: fd.get('jk'), usia: fd.get('usia'), pend: fd.get('pend'), perlu: fd.get('perlu'), u: U.map((_, i) => +fd.get('u' + i)), saran: (fd.get('saran') || '').toString().slice(0, 500), website: fd.get('website') || '', hal: 'buku-digital'};
     send.disabled = true; send.textContent = 'Mengirim…';
-    fetch(CONFIG.ikmUrl, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data)})
-      .then(r => r.json()).then(r => {
+    ambilBatas(CONFIG.ikmUrl, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data)}, 45000)
+      .then(r => {
         if (!r.ok) throw new Error(r.pesan || 'gagal');
         store.set('sim-book-ikm-sent', Date.now());
         form.reset(); out.innerHTML = '🎉 <b>Terima kasih!</b> Penilaian Anda sudah tersimpan dan ikut dihitung pada hasil di atas.';
@@ -6683,7 +6710,7 @@ $$('#gedung .seg button').forEach(b => b.onclick = () => {
         if (r.hasil) renderRes(r.hasil); else loadRes();
         box.scrollIntoView({block:'start', behavior:'smooth'});
       })
-      .catch(() => { out.innerHTML = '⚠️ Gagal mengirim. Periksa koneksi internet lalu coba lagi.'; })
+      .catch(e => { out.innerHTML = e && e.name === 'AbortError' ? '⚠️ Server survei belum menjawab, jadi penilaian Anda belum tentu tersimpan. Isian tetap ada di sini; silakan coba lagi beberapa menit lagi.' : '⚠️ Gagal mengirim. Periksa koneksi internet lalu coba lagi.'; })
       .finally(() => { send.disabled = false; send.textContent = 'Kirim penilaian'; });
   });
 })();
@@ -6727,6 +6754,8 @@ if (si >= 0 && startId !== slug(pages[si])) { try{ history.replaceState(null, ''
 // tautan internal: href ikut memakai kode halaman (berguna saat tautan disalin)
 $$('a[data-go]').forEach(a => { const i = pages.findIndex(p => p.dataset.id === a.dataset.go); if (i < 0) return; const h = (a.getAttribute('href') || '').slice(1); if (h && h !== a.dataset.go && document.getElementById(h)) a.dataset.bagian = h; a.setAttribute('href', '#' + slug(pages[i])); });
 
+window.BUKU_SIAP = true; // lihat jaring pengaman di <head>
+
 /* ---------------- gambar disiapkan lebih dulu ----------------
    Gambar halaman ini, dua halaman berikutnya, dan satu halaman sebelumnya diunduh saat HP sedang senggang.
    Bila buku dipasang sebagai aplikasi, semua gambar buku disimpan sekali agar halaman mana pun langsung tampil.
@@ -6741,11 +6770,21 @@ $$('a[data-go]').forEach(a => { const i = pages.findIndex(p => p.dataset.id === 
     if (!reg.active || !navigator.serviceWorker.controller) return; // dilanjutkan saat aplikasi dibuka berikutnya
     const daftar = new Set([...$$('.page img[src]').map(g => g.src), ...$$('[data-img]').map(b => new URL(b.dataset.img, location.href).href)]);
     for (const u of daftar) if (u.startsWith(location.origin) && !await caches.match(u)) await fetch(u, {priority: 'low'}).then(r => r.blob());
+    // latihan ujian teori ikut disimpan, dan diambil ulang tiap ada versi buku baru
+    const versi = $('meta[name="versi-buku"]').content;
+    if (store.get('sim-book-latihan', '') !== versi) {
+      const hasil = await Promise.all(['simulasi/simulasi.js', 'simulasi/soal-eavis.json'].map(u => fetch(u, {priority: 'low'}).then(r => r.blob().then(() => r.ok))));
+      if (hasil.every(Boolean)) store.set('sim-book-latihan', versi);
+    }
   };
   const mulai = () => {
     senggang(siapkan);
     pageHooks.push(() => senggang(siapkan));
-    if ('serviceWorker' in navigator && (matchMedia('(display-mode: standalone)').matches || navigator.standalone)) setTimeout(() => semua().catch(() => {}), 4000);
+    if ('serviceWorker' in navigator && (matchMedia('(display-mode: standalone)').matches || navigator.standalone)) {
+      // minta HP tidak menghapus salinan buku saat memori hampir penuh
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+      setTimeout(() => semua().catch(() => {}), 4000);
+    }
   };
   if (document.readyState === 'complete') mulai(); else addEventListener('load', mulai);
 })();
@@ -6898,6 +6937,14 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     return pola[pilihan[id]]({ lok: esc(j.lok), kec: esc(j.kec), jam: esc(j.jam), mulai: esc(j.jam.split(/[-–—]/)[0].trim()), hari: hp, kapan });
   }
   const tglLengkap = t => String(t.d).padStart(2, '0') + '/' + String(t.m).padStart(2, '0') + '/' + t.y;
+  const TANYA = 'Tanyakan lewat WhatsApp <a href="https://wa.me/6285233900100" target="_blank" rel="noopener">0852-3390-0100</a> atau lihat Instagram <a href="https://www.instagram.com/satpassim_banyuwangi" target="_blank" rel="noopener">@satpassim_banyuwangi</a>.';
+  // Sheet belum memuat tanggal hari ini: jangan menyebut bus "tidak beroperasi", karena bisa saja jadwalnya belum diisi
+  function kartuBelum(now, akhir) {
+    return '<div class="sl-today none"><small>Hari ini · ' + tglPendek(now).hp + ', ' + tglLengkap(now) + '</small><b class="loc">🗓️ Jadwal hari ini belum tersedia di buku</b>'
+      + (akhir ? '<div class="small">Jadwal terakhir yang tercatat: ' + tglLengkap(akhir) + '.</div>' : '')
+      + '<div class="small">' + TANYA + '</div>'
+      + '<div class="small muted">Perpanjangan tetap bisa di Satpas induk atau online lewat aplikasi SINAR (B.15).</div></div>';
+  }
   function kartuTutup(now, alasan) {
     const t = tglPendek(now);
     return '<div class="sl-today none"><small>Hari ini · ' + t.hp + ', ' + tglLengkap(now) + '</small><b class="loc">🚫 Bus SIM Keliling tidak beroperasi</b>'
@@ -6949,7 +6996,8 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     } else {
       const ket = today.map(j => j.ket).filter(Boolean).join(' · ');
       const minggu = new Date(Date.UTC(now.y, now.m - 1, now.d)).getUTCDay() === 0;
-      html += kartuTutup(now, ket ? esc(ket) + '.' : minggu ? 'Hari Minggu, tidak ada jadwal layanan.' : 'Belum ada jadwal layanan untuk hari ini.');
+      if (today.length || minggu) html += kartuTutup(now, ket ? esc(ket) + '.' : minggu ? 'Hari Minggu, tidak ada jadwal layanan.' : '');
+      else html += kartuBelum(now, mendatang.length ? null : (list[list.length - 1] || {}).t);
     }
 
     const berikut = mendatang.filter(j => kunci(j.t) > hariIni);
@@ -6984,11 +7032,12 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     if (c && c.csv) {
       render(keJadwal(parseCSV(c.csv)), alasan + ' Menampilkan jadwal tersimpan dari ' + new Date(c.at).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) + '.');
     } else {
-      box.innerHTML = '<div class="note warn"><b>Jadwal belum dapat dimuat.</b>Periksa koneksi internet, atau pantau Instagram <a href="https://www.instagram.com/satpassim_banyuwangi" target="_blank" rel="noopener">@satpassim_banyuwangi</a>.</div>';
+      box.innerHTML = '<div class="note warn"><b>Jadwal belum dapat dimuat.</b>Periksa koneksi internet. ' + TANYA + '</div>';
       upd.textContent = '';
     }
   }
 
+  let terakhirMuat = 0;
   async function muat() {
     const ctl = new AbortController(), batas = setTimeout(() => ctl.abort(), 10000);
     try {
@@ -6996,8 +7045,11 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const csv = await res.text();
       if (/^\s*</.test(csv)) throw new Error('bukan CSV');
+      const jadwal = keJadwal(parseCSV(csv));
+      if (!jadwal.length) { dariCache('Data jadwal terbaru tidak terbaca.'); return; } // judul kolom/tanggal rusak: salinan lama jangan ditimpa
       try { localStorage.setItem(SIMPAN, JSON.stringify({ csv, at: Date.now() })); } catch (e) {}
-      render(keJadwal(parseCSV(csv)), 'Jadwal diperbarui otomatis dari data Satpas. Dapat berubah sewaktu-waktu.');
+      terakhirMuat = Date.now();
+      render(jadwal, 'Jadwal diperbarui otomatis dari data Satpas. Dapat berubah sewaktu-waktu.');
     } catch (e) {
       dariCache('Tidak dapat terhubung.');
     } finally { clearTimeout(batas); }
@@ -7032,7 +7084,8 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   // Kartu "Hari ini" berganti sendiri saat jam layanan habis, tanpa memuat ulang halaman
   const segarkan = () => { if (terakhir) render(...terakhir); };
   setInterval(segarkan, 60000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) segarkan(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) return; segarkan(); if (Date.now() - terakhirMuat > 9e5) muat(); }); // jadwal diambil ulang bila sudah lebih dari 15 menit
+  addEventListener('online', muat);
 })();
 
 /* ---------------- Kartu Komunikasi Tanpa Suara (Teman Tuli / Rungu-Wicara & Petugas) ---------------- */
@@ -7242,7 +7295,7 @@ const U_ORANG = { kiri: -1.2, tengah: -0.35, kanan: 1.2 }, U_KEND = { kiri: -0.7
     const items = (a.h || []).map(h => {
       const m = /^([a-z_]+)(?:\/([\w]+))?@(\w+):(\w+)$/.exec(h) || [];
       const U = ORANG.test(m[1]) ? U_ORANG : TEPI.test(m[1]) ? U_TEPI : U_KEND;
-      return { t: m[1], v: m[2], u: U[m[3]] ?? -0.5, z: Z[m[4]] ?? 3, pos: m[3] };
+      return { t: m[1], v: m[2], u: m[3] in U ? U[m[3]] : -0.5, z: m[4] in Z ? Z[m[4]] : 3, pos: m[3] };
     }).sort((p, q) => q.z - p.z);
     for (const it of items) s += sprite(it, at, P, strip);
     if (a.k === 'truk' && items.some(i => i.t === 'sepeda')) s += '<path d="M300 268 Q200 228 80 214" stroke="#e74c3c" stroke-width="6" stroke-dasharray="14 10" fill="none"/><path d="M300 268 Q200 228 80 214 L60 230 Q190 248 240 268Z" fill="#e74c3c" opacity=".25"/><text x="112" y="186" font-size="15" font-weight="800" fill="#c0392b" font-family="Arial">lintasan roda belakang</text>';
