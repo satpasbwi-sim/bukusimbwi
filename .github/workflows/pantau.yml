@@ -2,6 +2,8 @@
 # Tiap jam memeriksa situs, gambar penting, jadwal SIM Keliling (Google Sheets) dan server survei SKM (Apps Script).
 # Bila ada yang gagal: dibuat issue berlabel "gangguan" (GitHub mengirim email ke pemilik akun)
 # dan, bila rahasia MAIL_USERNAME & MAIL_PASSWORD diisi, email ke satpasbwi@gmail.com.
+# Terpisah dari itu, issue berlabel "jadwal" dibuat sekali bila jadwal SIM Keliling di Google Sheet belum diisi
+# untuk hari ini dan seterusnya, lalu ditutup otomatis setelah diisi.
 # Saat pulih: issue diberi komentar lalu ditutup, dan email "pulih" dikirim.
 # Jalankan manual: tab Actions → Pantau Buku Digital → Run workflow.
 name: Pantau Buku Digital
@@ -58,6 +60,12 @@ jobs:
           cek 'Simulasi E-AVIS: bank soal'  "${SITUS}simulasi/soal-eavis.json"   ''
           cek 'Jadwal SIM Keliling (Google Sheets)' "$CSV_SIMLING"               ''
           cek 'Server survei SKM (Apps Script)'     "$SKM"                       '"ok":true'
+          # HP pembaca hanya mengambil versi baru bila versi.txt sama dengan versi-buku di index.html
+          v1=$(curl -sL --max-time 30 "${SITUS}versi.txt?cb=$(date +%s)" | tr -d '\r\n')
+          v2=$(curl -sL --max-time 30 "${SITUS}?cb=$(date +%s)" | sed -n 's/.*name="versi-buku" content="\([0-9]*\)".*/\1/p' | head -1)
+          if [ -n "$v1" ] && [ -n "$v2" ] && [ "$v1" != "$v2" ]; then
+            echo "- **Versi buku tidak sama** — versi.txt \`$v1\`, index.html \`$v2\`. Pembaca lama tidak menerima pembaruan; jalankan alat/buat_versi_offline.py lalu unggah versi.txt." >> "$gagal"
+          fi
           if [ -s "$gagal" ]; then echo "status=gagal" >> "$GITHUB_OUTPUT"; else echo "status=ok" >> "$GITHUB_OUTPUT"; fi
 
       - name: Buat / perbarui / tutup issue gangguan
@@ -83,6 +91,38 @@ jobs:
             gh issue close "$buka" --comment "✅ Semua pemeriksaan kembali normal pada $waktu. Issue ditutup otomatis."
             echo "kirim=pulih" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Ingatkan bila jadwal SIM Keliling belum diisi
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          curl -sL --max-time 30 "$CSV_SIMLING" -o jadwal.csv || exit 0
+          hasil=$(python3 - <<'PY'
+          import re, datetime as d
+          t = open('jadwal.csv', encoding='utf-8', errors='replace').read()
+          hari = (d.datetime.now(d.timezone.utc) + d.timedelta(hours=7)).date()
+          tgl = []
+          def tambah(y, m, h):
+              try: tgl.append(d.date(y + 2000 if y < 100 else y, m, h))
+              except ValueError: pass
+          for y, m, h in re.findall(r'\b(\d{4})-(\d{1,2})-(\d{1,2})\b', t): tambah(int(y), int(m), int(h))
+          for h, m, y in re.findall(r'(?<![\d./-])(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})\b', t): tambah(int(y), int(m), int(h))
+          if t.lstrip().startswith('<') or not t.strip(): print('lewati')          # gangguan server, sudah ditangani di atas
+          elif any(x >= hari for x in tgl): print('terisi')
+          elif hari.weekday() == 6: print('lewati')                                # Minggu tidak ada layanan
+          else: print('kosong', max(tgl).strftime('%d-%m-%Y') if tgl else '-')
+          PY
+          )
+          echo "Jadwal SIM Keliling: $hasil"
+          gh label create jadwal --color FBCA04 --description 'Jadwal SIM Keliling belum diisi' 2>/dev/null || true
+          buka=$(gh issue list --label jadwal --state open --json number --jq '.[0].number // empty')
+          case "$hasil" in
+            kosong*) [ -n "$buka" ] || gh issue create --title '🗓️ Jadwal SIM Keliling belum diisi' --label jadwal \
+              --body "Tanggal terakhir di Google Sheet jadwal: **${hasil#kosong }**. Buku menulis \"Jadwal hari ini belum tersedia\" sampai sheet diisi. Issue ini ditutup otomatis setelah jadwal terisi." ;;
+            terisi) [ -z "$buka" ] || gh issue close "$buka" --comment '✅ Jadwal sudah terisi.' ;;
+          esac
 
       - name: Kirim email
         if: steps.issue.outputs.kirim != '' && env.ADA_SURAT == 'true'
