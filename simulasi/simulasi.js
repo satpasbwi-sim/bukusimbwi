@@ -9,7 +9,7 @@
      1. PENGGAMBAR ADEGAN (SVG 640×360, sudut pandang pengemudi)
      ===================================================================== */
   const W = 640, H = 360, HOR = 140, SPAN = 260, HALF = 380, SC = 1.35;
-  const Z = { dekat: 1.95, sedang: 2.8, jauh: 5 };
+  const Z = { dekat: 1.95, sedang: 2.8, jauh: 5, simpang: 3.9, lewat_rel: 3.85 };
   // posisi lateral menurut jenis unsur: orang di trotoar, kendaraan di lajur, rambu di tepi jalan
 const U_ORANG = { kiri: -1.2, tengah: -0.35, kanan: 1.2 }, U_KEND = { kiri: -0.72, tengah: -0.45, kanan: 0.5 }, U_TEPI = { kiri: -1.3, tengah: -0.5, kanan: 1.3 };
   const ORANG = /^(pejalan|pejalan_hp|anak|pekerja|polisi|tuna_netra|bola|hewan|pasar|keluar_rumah)$/, TEPI = /^(rambu|apill|sekolah|tiang|segitiga|tikungan_buta)$/;
@@ -59,7 +59,7 @@ const U_ORANG = { kiri: -1.2, tengah: -0.35, kanan: 1.2 }, U_KEND = { kiri: -0.7
       return { t: m[1], v: m[2], u: U[m[3]] ?? -0.5, z: Z[m[4]] ?? 3, pos: m[3] };
     }).sort((p, q) => q.z - p.z);
     for (const it of items) s += sprite(it, at, P, strip);
-    if (a.k === 'truk' && items.some(i => i.t === 'sepeda')) s += '<path d="M300 268 Q200 228 80 214" stroke="#e74c3c" stroke-width="6" stroke-dasharray="14 10" fill="none"/><path d="M300 268 Q200 228 80 214 L60 230 Q190 248 240 268Z" fill="#e74c3c" opacity=".25"/><text x="80" y="200" font-size="15" font-weight="800" fill="#c0392b" font-family="Arial">lintasan roda belakang</text>';
+    if (a.k === 'truk' && items.some(i => i.t === 'sepeda')) s += '<path d="M300 268 Q200 228 80 214" stroke="#e74c3c" stroke-width="6" stroke-dasharray="14 10" fill="none"/><path d="M300 268 Q200 228 80 214 L60 230 Q190 248 240 268Z" fill="#e74c3c" opacity=".25"/><text x="112" y="186" font-size="15" font-weight="800" fill="#c0392b" font-family="Arial">lintasan roda belakang</text>';
     // cuaca
     if (cuaca === 'hujan') s += rain();
     if (cuaca === 'kabut') s += `<rect width="${W}" height="${H}" fill="#eef1f3" opacity=".55"/><rect width="${W}" height="${HOR + 40}" fill="#f4f6f7" opacity=".5"/>`;
@@ -129,6 +129,10 @@ const U_ORANG = { kiri: -1.2, tengah: -0.35, kanan: 1.2 }, U_KEND = { kiri: -0.7
   const truckRear = (load) => `<rect x="-115" y="-190" width="230" height="160" fill="#c96d2b"/><rect x="-115" y="-190" width="230" height="10" fill="#8d4a1a"/>${load ? '<rect x="-130" y="-250" width="260" height="66" fill="#8b6b3e"/><rect x="-140" y="-236" width="60" height="18" fill="#6e5330" transform="rotate(-8 -110 -227)"/><line x1="-130" y1="-215" x2="130" y2="-240" stroke="#222" stroke-width="3"/>' : ''}<rect x="-108" y="-50" width="24" height="16" fill="#c0392b"/><rect x="84" y="-50" width="24" height="16" fill="#c0392b"/><rect x="-105" y="-30" width="50" height="30" fill="#1d1d1d"/><rect x="55" y="-30" width="50" height="30" fill="#1d1d1d"/>`;
   const truckFront = () => `<rect x="-110" y="-200" width="220" height="182" rx="10" fill="#2e6f9e"/><rect x="-95" y="-185" width="190" height="65" fill="#26323d"/><circle cx="-80" cy="-60" r="13" fill="#fffbd1"/><circle cx="80" cy="-60" r="13" fill="#fffbd1"/><rect x="-105" y="-20" width="40" height="20" fill="#1d1d1d"/><rect x="65" y="-20" width="40" height="20" fill="#1d1d1d"/>`;
   const moto = (c = '#2c3e50', rider = '#c0392b') => `<rect x="-6" y="-40" width="12" height="40" fill="#1d1d1d"/><rect x="-22" y="-62" width="44" height="26" rx="6" fill="${c}"/><rect x="-16" y="-100" width="32" height="40" rx="8" fill="${rider}"/><circle cy="-112" r="15" fill="#f1c40f"/><rect x="-14" y="-54" width="8" height="8" fill="#ff3b3b"/>`;
+  const motoFront = (c = '#2c3e50', rider = '#c0392b') => `<rect x="-6" y="-34" width="12" height="34" fill="#1d1d1d"/><rect x="-17" y="-100" width="34" height="44" rx="9" fill="${rider}"/><path d="M-15 -92 L-27 -70 M15 -92 L27 -70" stroke="${rider}" stroke-width="8" stroke-linecap="round"/><path d="M-30 -68 H30" stroke="#222" stroke-width="5" stroke-linecap="round"/><path d="M-18 -68 H18 L13 -28 H-13Z" fill="${c}"/><circle cy="-54" r="9" fill="#fffbd1" stroke="#fff" stroke-width="2"/><circle cy="-114" r="15" fill="#f1c40f"/><rect x="-11" y="-118" width="22" height="11" rx="4" fill="#26323d"/>`;
+  // kendaraan prioritas tampak depan (lampu depan menyala, kaca depan, lampu isyarat)
+  const vanFront = (c, merah) => `<circle cy="-138" r="70" fill="${merah ? '#ff5a4d' : '#6db3ff'}" opacity=".28"/><rect x="-90" y="-128" width="180" height="112" rx="12" fill="${c}"/><rect x="-76" y="-118" width="152" height="42" rx="6" fill="#405563"/><rect x="-40" y="-50" width="80" height="16" rx="4" fill="#30363c"/><circle cx="-66" cy="-44" r="12" fill="#fffbd1" stroke="#c9b458" stroke-width="2"/><circle cx="66" cy="-44" r="12" fill="#fffbd1" stroke="#c9b458" stroke-width="2"/><rect x="-54" y="-142" width="54" height="15" rx="4" fill="#ff3b30"/><rect y="-142" width="54" height="15" rx="4" fill="${merah ? '#ff3b30' : '#2e86de'}"/><rect x="-85" y="-18" width="30" height="18" fill="#1d1d1d"/><rect x="55" y="-18" width="30" height="18" fill="#1d1d1d"/>${merah ? '' : '<path d="M-5 -74 H5 V-68 H11 V-58 H5 V-52 H-5 V-58 H-11 V-68 H-5Z" fill="#c0392b"/>'}`;
+  const motoSide = (c, rider) => `<circle cx="-34" cy="-18" r="18" fill="none" stroke="#1d1d1d" stroke-width="8"/><circle cx="36" cy="-18" r="18" fill="none" stroke="#1d1d1d" stroke-width="8"/><path d="M-44 -46 H4 L20 -34 L30 -62 L38 -60 L36 -18 H-20Z" fill="${c}"/><path d="M-14 -52 L6 -46 L4 -18" stroke="#34495e" stroke-width="11" fill="none"/><rect x="-26" y="-98" width="26" height="50" rx="9" fill="${rider}"/><path d="M-10 -86 L26 -64" stroke="${rider}" stroke-width="8" stroke-linecap="round"/><circle cx="-10" cy="-112" r="15" fill="#f1c40f"/>`;
   const bike = () => `<circle cx="-20" cy="-18" r="18" fill="none" stroke="#222" stroke-width="4"/><circle cx="22" cy="-18" r="18" fill="none" stroke="#222" stroke-width="4"/><path d="M-20 -18 L0 -48 L22 -18 M0 -48 L-6 -64" stroke="#16a085" stroke-width="5" fill="none"/>${person('#16a085', 0.85, 0, -40)}`;
   const sign = (kind, v) => {
     const pole = '<rect x="-3" y="-150" width="6" height="150" fill="#7f8c8d"/>';
@@ -146,34 +150,44 @@ const U_ORANG = { kiri: -1.2, tengah: -0.35, kanan: 1.2 }, U_KEND = { kiri: -0.7
     const tr = at(it.u, it.z), t = it.t, v = it.v || '';
     const ci = (t.length * 7 + it.z * 3) | 0, col = CAR[ci % CAR.length];
     const opp = it.pos === 'kanan';
+    // jalan utama yang memotong di persimpangan, dari tepi kiri sampai gedung kanan
+    const jalanSilang = `<rect y="${(HOR + SPAN / 4.6).toFixed(1)}" width="525" height="${(SPAN / 3.2 - SPAN / 4.6).toFixed(1)}" fill="#5d636b"/>`;
     switch (t) {
       case 'pejalan': case 'pejalan_hp': case 'pekerja': case 'polisi': case 'tuna_netra': {
         const c = t === 'pekerja' ? '#ff8c00' : t === 'polisi' ? '#6e4b2a' : '#2f6db5';
         let extra = t === 'tuna_netra' ? '<line x1="10" y1="-40" x2="30" y2="0" stroke="#fff" stroke-width="4"/>' : t === 'pejalan_hp' ? '<rect x="6" y="-80" width="8" height="12" fill="#111"/>' : t === 'polisi' ? '<rect x="-30" y="-66" width="20" height="8" fill="#fff"/><rect x="10" y="-66" width="20" height="8" fill="#fff"/>' : '';
         return g(tr, person(c) + extra);
       }
+      case 'pejalan_tertutup': return g(at(-0.13, it.z * 1.12), person('#2f6db5')); // baru muncul dari depan mobil yang berhenti
       case 'anak': return g(tr, person('#e74c3c', 0.62));
       case 'bola': return g(tr, '<circle cy="-14" r="14" fill="#f39c12" stroke="#fff" stroke-width="3"/>');
       case 'hewan': return g(tr, '<ellipse cy="-46" rx="46" ry="22" fill="#8b5a2b"/><circle cx="48" cy="-58" r="14" fill="#8b5a2b"/><rect x="-36" y="-30" width="8" height="30" fill="#5c3b1b"/><rect x="28" y="-30" width="8" height="30" fill="#5c3b1b"/>');
       case 'mobil_depan': case 'mobil_lambat': case 'mobil_mogok': case 'rem_basah': case 'celah_sempit': case 'antre_rel':
         return g(tr, carRear(col, v === 'rem' || t === 'antre_rel')) + (t === 'mobil_mogok' ? g(at(it.u + 0.2, it.z * 0.75), '<polygon points="-18,0 18,0 0,-30" fill="none" stroke="#e74c3c" stroke-width="6"/>') : '');
-      case 'mobil_lawan': case 'mobil_silang': return g(tr, carFront(col, v === 'silau'));
+      case 'mobil_silang': return jalanSilang + g(tr, carSide('#c0392b'));
+      case 'ambulans_lawan': return g(tr, vanFront('#f4f6f7', false));
+      case 'polisi_stop': return jalanSilang + g(at(it.u, it.z) + ' scale(1.7)', '<rect x="-34" y="-6" width="68" height="8" rx="4" fill="#000" opacity=".2"/>' + person('#6e4b2a') + '<path d="M8 -64 L25 -88 V-108" stroke="#6e4b2a" stroke-width="9" fill="none" stroke-linejoin="round"/><rect x="18" y="-124" width="14" height="18" rx="5" fill="#fff"/><path d="M-8 -64 L-36 -62" stroke="#6e4b2a" stroke-width="9"/><rect x="-48" y="-68" width="14" height="12" rx="5" fill="#fff"/><path d="M-9 -68 L9 -42 M9 -68 L-9 -42" stroke="#d7f205" stroke-width="4"/><path d="M-13 -88 H13 L10 -98 H-10Z" fill="#fff"/><rect x="-13" y="-90" width="26" height="4" fill="#222"/>');
+      case 'motor_spion': case 'pemadam_spion': return ''; // hanya tampak di kaca spion (lihat cockpit)
+      case 'mobil_lawan': return g(tr, carFront(col, v === 'silau'));
       case 'mobil_keluar': case 'mobil_kiri_masuk': case 'mobil_mundur': case 'keluar_rumah':
         return t === 'keluar_rumah' ? g(tr, moto('#7f8c8d', '#8e44ad')) : g(tr, carSide(col) + (t === 'mobil_mundur' ? '<rect x="110" y="-60" width="12" height="12" fill="#fff"/>' : ''));
       case 'pintu': return g(tr, carRear('#7f8c8d') + '<polygon points="80,-80 128,-96 128,-30 80,-20" fill="#95a5a6" stroke="#555" stroke-width="2"/>' + person('#555', 0.5, 104, 0));
       case 'mobil_parkir_ganda': return g(tr, carRear('#95a5a6')) + g(at(it.u, it.z * 1.4), carRear('#c0392b'));
       case 'mobil_kanan_belok': return g(tr, carRear(col) + '<rect x="-84" y="-62" width="20" height="14" fill="#ffb300"/>');
-      case 'angkot': case 'ojek_mobil': return g(tr, van('#1abc9c'));
+      case 'angkot': case 'ojek_mobil': return g(tr, van('#1abc9c') + (v === 'rem' ? [-75, 75].map(x => `<circle cx="${x}" cy="-55" r="26" fill="#ff2b2b" opacity=".35"/><rect x="${x - 10}" y="-62" width="20" height="14" fill="#ff2b2b"/>`).join('') : ''));
       case 'bus': case 'bus_halte': case 'bus_keluar_halte': return g(tr, busRear('#2471a3') + (t === 'bus_keluar_halte' ? '<rect x="92" y="-72" width="24" height="18" fill="#ffb300"/>' : ''));
       case 'bus_samping': return g(tr, '<polygon points="-60,-230 -330,-170 -330,-20 -60,-20" fill="#e74c3c" opacity=".3"/><text x="-195" y="-100" text-anchor="middle" font-size="30" font-weight="800" fill="#c0392b" font-family="Arial">TITIK BUTA</text>' + busSide('#2471a3'));
       case 'truk': case 'truk_parkir': return g(tr, truckRear(false));
       case 'truk_muatan': return g(tr, truckRear(true));
       case 'truk_lawan': return g(tr, truckFront());
-      case 'motor': case 'ojek': case 'motor_lawan_arus': return g(tr, moto(col, t === 'ojek' ? '#27ae60' : '#c0392b'));
+      case 'motor_lawan_arus': return g(tr, motoFront('#2c3e50', '#c0392b'));
+      case 'motor': case 'ojek': return g(tr, moto(col, t === 'ojek' ? '#27ae60' : '#c0392b'));
       case 'sepeda': return g(tr, bike());
-      case 'ambulans': case 'pemadam': case 'iring_jenazah': {
+      case 'iring_jenazah': // melintas dari kiri ke kanan: mobil jenazah lalu pengiring
+        return jalanSilang + g(at(it.u + 0.75, it.z), van('#f4f6f7', true) + '<rect x="-140" y="-64" width="280" height="8" fill="#2c3e50"/><text y="-36" text-anchor="middle" font-size="26" font-weight="800" fill="#111" font-family="Arial">JENAZAH</text><circle cx="70" cy="-120" r="40" fill="#ffb300" opacity=".3"/><rect x="46" y="-124" width="48" height="14" rx="4" fill="#ffb300"/><path d="M100 -110 V-150" stroke="#555" stroke-width="4"/><path d="M100 -150 L66 -143 L100 -134Z" fill="#f1c40f"/>') + g(at(it.u - 0.45, it.z), motoSide('#2c3e50', '#34495e')) + g(at(it.u - 0.95, it.z), motoSide('#7f8c8d', '#16a085')) + g(at(it.u - 1.9, it.z), carSide('#7f8c8d'));
+      case 'ambulans': case 'pemadam': {
         const body = t === 'pemadam' ? '#c0392b' : '#f4f6f7';
-        return g(tr, van(body) + `<rect x="-50" y="-140" width="100" height="14" rx="4" fill="${t === 'iring_jenazah' ? '#f1c40f' : '#e74c3c'}"/><rect x="-50" y="-140" width="50" height="14" rx="4" fill="${t === 'pemadam' || t === 'iring_jenazah' ? '#e74c3c' : '#2e86de'}"/>`);
+        return g(tr, van(body) + `<rect x="-50" y="-140" width="100" height="14" rx="4" fill="#e74c3c"/><rect x="-50" y="-140" width="50" height="14" rx="4" fill="${t === 'pemadam' ? '#e74c3c' : '#2e86de'}"/>`);
       }
       case 'apill': return g(tr, apill(v || 'merah'));
       case 'rambu': return g(tr, /^\d+$/.test(v) ? sign('num', v) : v === 'stop' ? sign('stop') : v === 'ka' ? sign('ka') : v === 'belok_kiri_ikuti_isyarat' ? sign('biru') : sign('warn', v));
@@ -195,7 +209,17 @@ const U_ORANG = { kiri: -1.2, tengah: -0.35, kanan: 1.2 }, U_KEND = { kiri: -0.7
       case 'kerucut': return [0, 0.25, 0.5].map(d => g(at(it.u + 0.15 + d * 0.3, it.z * (1 + d)), cone)).join('');
       case 'segitiga': return g(tr, '<polygon points="-20,0 20,0 0,-34" fill="none" stroke="#e74c3c" stroke-width="6"/>');
       case 'pasar': return [0, 1, 2].map(i => g(at(it.u, it.z * (1 + i * 0.5)), `<rect x="-70" y="-90" width="140" height="10" fill="${['#e74c3c', '#3498db', '#f1c40f'][i]}"/><rect x="-65" y="-80" width="6" height="80" fill="#555"/><rect x="59" y="-80" width="6" height="80" fill="#555"/><rect x="-60" y="-40" width="120" height="20" fill="#8e6e4b"/>`) + g(at(it.u + 0.35, it.z * (1 + i * 0.5)), person(['#9b59b6', '#e67e22', '#16a085'][i]))).join('');
-      case 'tikungan_buta': return g(tr, '<rect x="-30" y="-140" width="200" height="140" fill="#d6cfc0"/>');
+      case 'tikungan_buta': { // gang berbelok ke kanan, arah belokan tertutup tembok
+        const t0 = 250, tembok = (pts, f) => `<polygon points="${pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="${f}"/>`;
+        const naik = ([x, y], z) => [x, y - t0 / z];
+        const sisi = (u, z1, z2, f) => { const a = P(u, z1), b = P(u, z2); return tembok([a, b, naik(b, z2), naik(a, z1)], f); };
+        const [k1, k2] = [4.7, 3.3], a = P(-1.3, k1), b = P(7, k1);
+        let o = strip(-1.3, 7, k2, k1, '#5d636b') + tembok([a, b, naik(b, k1), naik(a, k1)], '#cbbfa8');
+        for (let i = 1; i < 4; i++) { const h = t0 / k1 * i / 4; o += `<line x1="${a[0]}" y1="${a[1] - h}" x2="${b[0]}" y2="${b[1] - h}" stroke="#a99c84" stroke-width="1.5"/>`; }
+        o += sisi(-1.3, 0.8, k1, '#ddd3c0') + sisi(1.3, 0.8, k2, '#b9ab91');
+        for (let i = 1; i < 4; i++) for (const [u, z2] of [[-1.3, k1], [1.3, k2]]) { const p = P(u, 0.8), q = P(u, z2); o += `<line x1="${p[0]}" y1="${p[1] - t0 / 0.8 * i / 4}" x2="${q[0]}" y2="${q[1] - t0 / z2 * i / 4}" stroke="#a99c84" stroke-width="1.5"/>`; }
+        return o;
+      }
       case 'kabel': return `<path d="M0 ${HOR - 30} Q320 ${HOR + 10} 640 ${HOR - 30}" stroke="#222" stroke-width="2.5" fill="none"/>`;
       case 'tiang': return g(tr, '<rect x="-5" y="-240" width="10" height="240" fill="#7f8c8d"/>');
       case 'angin': return '<g stroke="#ffffff" stroke-width="3" opacity=".7" fill="none"><path d="M380 170 q30 -10 60 0"/><path d="M400 190 q30 -10 60 0"/><path d="M370 210 q30 -10 60 0"/></g>';
@@ -208,6 +232,7 @@ const U_ORANG = { kiri: -1.2, tengah: -0.35, kanan: 1.2 }, U_KEND = { kiri: -0.7
 
   function cockpit(k, v, items) {
     const speedo = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#0d1b12" stroke="#2ee06a" stroke-width="3"/><text x="${x}" y="${y + r * 0.22}" text-anchor="middle" font-size="${(r * 0.62).toFixed(0)}" font-weight="800" fill="#2ee06a" font-family="Arial">${esc(v)}</text><text x="${x}" y="${y + r * 0.62}" text-anchor="middle" font-size="${(r * 0.24).toFixed(0)}" fill="#9fdcb4" font-family="Arial">km/jam</text>`;
+    const damkar = items.some(i => i.t === 'pemadam_spion'), motorSpion = items.some(i => i.t === 'motor_spion');
     const mirrorHas = items.some(i => i.t === 'ambulans' && i.z > 5) || items.some(i => i.t === 'pemadam');
     if (k === 'motor') {
       return `<path d="M0 360 L120 300 Q190 282 240 300 L280 330 H360 L400 300 Q450 282 520 300 L640 360Z" fill="#1d1f22"/>` +
@@ -220,11 +245,13 @@ const U_ORANG = { kiri: -1.2, tengah: -0.35, kanan: 1.2 }, U_KEND = { kiri: -0.7
     }
     const big = k === 'bus' || k === 'truk';
     const motorKiri = items.some(i => (i.t === 'motor' || i.t === 'sepeda') && i.pos === 'kiri');
-    const spionKiri = big ? `<line x1="20" y1="170" x2="50" y2="190" stroke="#222" stroke-width="5"/><rect x="34" y="176" width="70" height="96" rx="10" fill="#bcd3e0" stroke="#222" stroke-width="5"/>${motorKiri ? '<g transform="translate(72 262) scale(.42)">' + moto('#2c3e50', '#c0392b') + '</g>' : ''}` : '';
+    const spionKiri = big ? `<line x1="20" y1="170" x2="50" y2="190" stroke="#222" stroke-width="5"/><rect x="34" y="176" width="70" height="96" rx="10" fill="#bcd3e0" stroke="#222" stroke-width="5"/>${motorKiri ? '<g transform="translate(72 262) scale(.42)">' + (items.some(i => i.t === 'sepeda') ? bike() : moto('#2c3e50', '#c0392b')) + '</g>' : ''}` : '';
     const dashY = big ? 268 : 292;
     return `<rect x="0" y="0" width="20" height="360" fill="#151515"/><rect x="620" y="0" width="20" height="360" fill="#151515"/><rect x="0" y="0" width="640" height="16" fill="#151515"/>` +
       `<rect x="250" y="16" width="140" height="34" rx="8" fill="#222"/><rect x="258" y="22" width="124" height="22" rx="5" fill="#9fb3c2"/>` +
       (mirrorHas ? '<rect x="300" y="26" width="34" height="14" fill="#fff"/><rect x="300" y="23" width="34" height="5" fill="#e74c3c"/>' : '') +
+      (damkar ? '<rect x="222" y="12" width="196" height="76" rx="12" fill="#222"/><rect x="230" y="20" width="180" height="60" rx="7" fill="#a9c9df"/><path d="M230 50 H410 V73 Q410 80 403 80 H237 Q230 80 230 73Z" fill="#9aa3a8"/><polygon points="306,50 334,50 384,80 256,80" fill="#5d636b"/><line x1="320" y1="54" x2="320" y2="80" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/><g transform="translate(338 78) scale(.28)">' + vanFront('#c0392b', true) + '</g>' : '') +
+      (motorSpion ? '<path d="M604 214 L640 226" stroke="#222" stroke-width="8"/><rect x="494" y="160" width="118" height="84" rx="14" fill="#222"/><rect x="501" y="167" width="104" height="70" rx="9" fill="#a9c9df"/><path d="M501 196 H605 V228 Q605 237 596 237 H510 Q501 237 501 228Z" fill="#9aa3a8"/><polygon points="536,196 552,196 594,237 501,237 501,226" fill="#5d636b"/><path d="M501 167 h12 v70 h-3 q-9 0 -9 -9Z" fill="#7f8c8d"/><g transform="translate(550 233) scale(.46)">' + motoFront('#2c3e50', '#c0392b') + '</g>' : '') +
       `<path d="M0 ${dashY} Q320 ${dashY - 20} 640 ${dashY} V360 H0Z" fill="#2a2c30"/>` +
       `<circle cx="${big ? 300 : 210}" cy="${big ? 360 : 372}" r="${big ? 110 : 90}" fill="none" stroke="#111" stroke-width="18"/>` +
       speedo(big ? 470 : 360, dashY + 34, 26) + spionKiri;
