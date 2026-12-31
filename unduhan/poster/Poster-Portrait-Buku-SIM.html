@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poster Portrait Buku SIM</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Poster promosi Buku Digital SIM (A4 tegak). Diperbarui 31 Des 2026: gambar HP dan angka mengikuti tampilan buku yang baru. */
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  :root { --navy: #0b2a66; --navy2: #071f4d; --blue: #2f6fe4; --yel: #ffc21a; --teal: #0f8f7e; --coral: #f0624d; --ink: #13213d; --mut: #56627a; }
+  html, body { margin: 0; background: #d9dee8; font-family: "Plus Jakarta Sans", system-ui, "Segoe UI", sans-serif; color: var(--ink); }
+  .hint { max-width: 210mm; margin: 16px auto; padding: 10px 14px; background: #fff7d6; border-radius: 10px; font-size: 14px; color: #3a2f0e; }
+  .sheet { width: 210mm; height: 297mm; margin: 0 auto 24px; position: relative; overflow: hidden; display: flex; flex-direction: column;
+    background: radial-gradient(70mm 70mm at 100% 4%, #ffe7a3 0, rgba(255,231,163,0) 100%),
+                radial-gradient(90mm 80mm at -6% 30%, #d9e7ff 0, rgba(217,231,255,0) 100%),
+                radial-gradient(80mm 70mm at 104% 62%, #d3f2ea 0, rgba(211,242,234,0) 100%),
+                #fbfaf6; }
+  .dots { position: absolute; left: 96mm; top: 8mm; width: 30mm; height: 22mm; background-image: radial-gradient(#2f6fe4 .55mm, transparent .6mm); background-size: 4mm 4mm; opacity: .25; }
+
+  /* ---------- kepala ---------- */
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 9mm 12mm 0; position: relative; z-index: 2; }
+  .brand { display: flex; align-items: center; gap: 3mm; }
+  .brand img { width: 12mm; height: auto; }
+  .brand b { display: block; font-size: 9.5pt; letter-spacing: .05em; color: var(--navy); }
+  .brand span { display: block; font-size: 7.6pt; color: var(--mut); font-weight: 600; }
+  .resmi { font-size: 7.6pt; font-weight: 800; letter-spacing: .08em; color: var(--navy); background: #fff; border: .4mm solid var(--navy); padding: 1.2mm 3.4mm; border-radius: 99px; }
+  .resmi::before { content: "✔ "; color: var(--teal); }
+
+  .hero { position: relative; padding: 7mm 12mm 0; height: 92mm; flex: none; }
+  .hl { width: 118mm; position: relative; z-index: 2; }
+  .kicker { display: inline-flex; align-items: center; gap: 2mm; font-size: 8.4pt; font-weight: 800; letter-spacing: .06em; color: var(--blue); }
+  .kicker i { width: 7mm; height: .7mm; background: var(--blue); border-radius: 9px; }
+  h1 { font-size: 35pt; line-height: 1; margin: 3mm 0 4mm; letter-spacing: -.03em; font-weight: 800; color: var(--navy2); }
+  h1 .mark { position: relative; white-space: nowrap; }
+  h1 .mark::before { content: ""; position: absolute; left: -1.5mm; right: -1.5mm; bottom: 1mm; height: 5.5mm; background: var(--yel); border-radius: 2mm; z-index: -1; }
+  .sub { font-size: 10.5pt; line-height: 1.45; margin: 0 0 4.5mm; width: 108mm; color: #33405a; font-weight: 500; }
+  .ok { display: flex; flex-wrap: wrap; gap: 2mm; }
+  .ok span { font-size: 8.3pt; font-weight: 700; padding: 1.5mm 3.4mm; border-radius: 99px; background: #fff; border: .35mm solid #d7deea; box-shadow: 0 .6mm 1.5mm rgba(11,42,102,.06); }
+  .ok span::before { content: "✓ "; color: var(--teal); font-weight: 800; }
+
+  /* tiruan HP: sampul buku terbaru */
+  .phone { position: absolute; right: 12mm; top: 1mm; width: 56mm; height: 96mm; border-radius: 9.5mm; background: #0b1530; padding: 2.4mm; box-shadow: 0 8mm 16mm rgba(11,42,102,.32), 0 0 0 .6mm #3a4a72; z-index: 3; }
+  .scr { height: 100%; border-radius: 7.5mm; overflow: hidden; background: #fff; color: #12233b; padding: 6mm 3mm 0; display: flex; flex-direction: column; gap: 1.8mm; position: relative; }
+  .scr::before { content: ""; position: absolute; top: 2mm; left: 50%; transform: translateX(-50%); width: 14mm; height: 2.2mm; border-radius: 99px; background: #0b1530; }
+  .scr .ft { height: 17mm; flex: none; border-radius: 2mm; background: url(../../img/sampul-latar.webp) 50% 92% / cover; }
+  .scr .t2 { font-size: 11pt; font-weight: 800; line-height: 1.05; }
+  .scr .t2 small { display: block; font-size: 5.4pt; font-weight: 600; color: #506078; margin-top: .6mm; }
+  .scr .bt { background: #0a4d9e; color: #fff; border-radius: 1.4mm; padding: 1.5mm; font-size: 5.8pt; font-weight: 700; text-align: center; }
+  .scr .pp { background: #0a4d9e; color: #fff; border-radius: 2.2mm; padding: 2mm 2.2mm; box-shadow: inset 0 0 0 .6mm #0a4d9e, inset 0 0 0 .85mm #fff; font-size: 5.8pt; font-weight: 700; }
+  .scr .pp b { display: block; font-size: 6.8pt; margin-bottom: .6mm; }
+  .scr .pp div { display: flex; gap: 1.4mm; align-items: center; padding: .55mm 0; }
+  .scr .pp i { font-style: normal; font-size: 4.6pt; border: .2mm solid #fff; border-radius: .7mm; width: 6mm; text-align: center; }
+  .scr .pp div::after { content: "→"; margin-left: auto; }
+  .scr .ang { font-size: 5pt; font-weight: 600; color: #506078; text-align: center; margin-top: 2mm; }
+  .stk { position: absolute; z-index: 4; border-radius: 99px; padding: 1.9mm 3.6mm; font-size: 8pt; font-weight: 800; box-shadow: 0 2mm 5mm rgba(11,42,102,.22); white-space: nowrap; }
+  .stk.a, .stk.b { right: 16mm; width: 48mm; text-align: center; }
+  .stk.a { top: 78.5mm; background: var(--yel); color: #1d1600; }
+  .stk.b { top: 93mm; background: var(--teal); color: #fff; }
+
+
+  /* ---------- isi ---------- */
+  .body { padding: 2mm 12mm 0; position: relative; flex: 1; display: flex; flex-direction: column; }
+  h2 { font-size: 12pt; margin: 0 0 2.6mm; color: var(--navy2); font-weight: 800; display: flex; align-items: center; gap: 2.2mm; letter-spacing: -.01em; }
+  h2 small { font-size: 8pt; font-weight: 600; color: var(--mut); }
+  .mau { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.4mm; }
+  .mau div { border-radius: 4mm; padding: 2.4mm 1.6mm 2.2mm; text-align: center; }
+  .mau em { display: grid; place-items: center; width: 10mm; height: 10mm; margin: 0 auto 1.4mm; border-radius: 50%; background: #fff; font-style: normal; font-size: 13pt; box-shadow: 0 .8mm 2mm rgba(0,0,0,.07); }
+  .mau b { display: block; font-size: 8.4pt; line-height: 1.15; }
+  .mau span { display: block; font-size: 6.6pt; color: var(--mut); line-height: 1.25; margin-top: .6mm; }
+  .c1 { background: #e4edff; } .c2 { background: #def5ec; } .c3 { background: #fff0c9; }
+  .c4 { background: #ffe3dd; } .c5 { background: #ece6ff; } .c6 { background: #d9f1f6; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 4mm; }
+  .box { border-radius: 5mm; padding: 3.6mm 3.6mm 3.8mm; background: #fff; border: .35mm solid #e1e6ef; }
+  .box h3 { margin: 0 0 2.6mm; font-size: 10.5pt; font-weight: 800; display: flex; align-items: center; gap: 2mm; }
+  .box h3 i { font-style: normal; display: grid; place-items: center; width: 7mm; height: 7mm; border-radius: 2.2mm; font-size: 10pt; }
+  .box.cek h3 i { background: #e4edff; } .box.lat h3 i { background: #fff0c9; }
+  .row { display: grid; grid-template-columns: 7mm 1fr; gap: 2.2mm; align-items: center; padding: 1mm 0; }
+  .row + .row { border-top: .3mm dashed #e3e8f0; }
+  .row i { font-style: normal; font-size: 11pt; text-align: center; }
+  .row b { display: block; font-size: 8.6pt; line-height: 1.2; }
+  .row span { display: block; font-size: 7pt; color: var(--mut); line-height: 1.3; margin-top: .2mm; }
+  .row .new { display: inline-block; font-size: 6pt; font-weight: 800; background: var(--coral); color: #fff; padding: .25mm 1.6mm; border-radius: 99px; vertical-align: 1px; margin-left: 1mm; letter-spacing: .04em; }
+
+  /* ---------- ajakan scan ---------- */
+  .cta { margin-top: 4mm; background: linear-gradient(120deg, #0b2a66 0%, #12409a 100%); color: #fff; border-radius: 6mm; padding: 4.5mm 6mm 5mm; display: grid; grid-template-columns: 36mm 1fr; gap: 7mm; align-items: center; position: relative; overflow: hidden; }
+  .cta::before { content: ""; position: absolute; right: -14mm; top: -20mm; width: 52mm; height: 52mm; border-radius: 50%; background: rgba(255,194,26,.16); }
+  .cta::after { content: ""; position: absolute; right: 22mm; bottom: -16mm; width: 26mm; height: 26mm; border-radius: 50%; border: 4mm solid rgba(79,209,141,.22); }
+  .qr { background: #fff; border-radius: 4.5mm; padding: 2.6mm; box-shadow: 0 0 0 1.4mm var(--yel); position: relative; }
+  .qr img { width: 100%; display: block; }
+  .qr span { position: absolute; left: 50%; bottom: -4.2mm; transform: translateX(-50%); background: var(--coral); color: #fff; font-weight: 800; font-size: 8.2pt; padding: 1.1mm 4mm; border-radius: 99px; white-space: nowrap; }
+  .cta h3 { margin: 0 0 3mm; font-size: 17pt; line-height: 1.1; font-weight: 800; position: relative; z-index: 1; letter-spacing: -.02em; }
+  .cta h3 em { font-style: normal; color: var(--yel); }
+  .steps { display: flex; gap: 2mm; margin: 0 0 3.2mm; position: relative; z-index: 1; }
+  .steps div { flex: 1; background: rgba(255,255,255,.1); border: .25mm solid rgba(255,255,255,.16); border-radius: 3mm; padding: 1.8mm 2mm; font-size: 7.6pt; line-height: 1.25; font-weight: 600; }
+  .steps b { display: grid; place-items: center; width: 5.4mm; height: 5.4mm; border-radius: 50%; background: var(--yel); color: #1d1600; font-size: 7.8pt; margin-bottom: 1mm; }
+  .url { display: inline-block; font-weight: 800; font-size: 10.5pt; color: #0b2a66; background: #fff; padding: 1.3mm 3.4mm; border-radius: 99px; position: relative; z-index: 1; }
+
+  /* ---------- anti calo & kaki ---------- */
+  .calo { margin: 4mm 0 0; border-radius: 4mm; display: flex; align-items: center; gap: 3.5mm; background: #fff1ef; border: .35mm solid #f6c9c1; padding: 2.4mm 4mm 2.4mm 2.6mm; }
+  .calo .x { flex: none; background: #c62828; color: #fff; font-weight: 800; font-size: 9pt; padding: 1.8mm 3.2mm; border-radius: 2.6mm; text-align: center; line-height: 1.15; }
+  .calo p { margin: 0; font-size: 8.5pt; line-height: 1.4; }
+  .calo p b { color: #c62828; }
+  .foot { margin-top: auto; padding: 2.6mm 12mm 2.8mm; display: flex; justify-content: flex-end; align-items: center; font-size: 8pt; font-weight: 700; color: var(--navy2); }
+  .stripe { height: 3mm; background: linear-gradient(90deg, #c62828 0 50%, #fff 50% 100%); flex: none; border-top: .3mm solid #e1e6ef; }
+  @media print { html, body { background: #fbfaf6; } .hint { display: none; } .sheet { margin: 0; } }
+  /* mode ekspor gambar: Poster-Portrait-Buku-SIM.html#png */
+  .png body { background: #fbfaf6; } .png .hint { display: none; } .png .sheet { margin: 0; }
+</style>
+<script>if (location.hash === '#png') document.documentElement.className = 'png';</script>
+</head>
+<body>
+<div class="hint">Cetak: tekan <b>Ctrl + P</b> → kertas <b>A4</b>, margin <b>None/Tidak ada</b>, centang <b>Background graphics</b>. Versi gambar (PNG) cocok untuk status WhatsApp &amp; media sosial.</div>
+<div class="sheet">
+  <div class="dots" aria-hidden="true"></div>
+  <div class="top">
+    <div class="brand"><img src="../../img/logo-lantas-baru.png" alt="Logo Lalu Lintas"><div><b>SATPAS POLRESTA BANYUWANGI</b><span>Satlantas Polresta Banyuwangi · Polda Jawa Timur</span></div></div>
+    <span class="resmi">BUKU DIGITAL RESMI</span>
+  </div>
+
+  <header class="hero">
+    <div class="hl">
+      <span class="kicker"><i></i>BUKU DIGITAL INTERAKTIF</span>
+      <h1>Urus SIM<br>jadi gampang,<br><span class="mark">cukup dari HP!</span></h1>
+      <p class="sub">Syarat, biaya resmi, alur, sampai latihan ujian. Semua ada dalam satu buku digital dari Satpas Polresta Banyuwangi.</p>
+      <div class="ok"><span>Gratis</span><span>Tanpa pasang aplikasi</span><span>Bisa dibacakan suara</span></div>
+    </div>
+
+    <div class="phone" aria-hidden="true"><div class="scr">
+      <div class="ft"></div>
+      <div class="t2">Layanan Penerbitan SIM<small>Satpas Polresta Banyuwangi</small></div>
+      <div class="bt">SIM apa yang saya butuhkan?</div>
+      <div class="pp"><b>Mau mengurus apa?</b><div><i>B.8</i>SIM baru</div><div><i>B.9</i>Perpanjangan SIM</div><div><i>D.3</i>Biaya resmi</div><div><i>B.16</i>SIM Keliling</div></div>
+      <div class="ang">46 halaman materi, 32 alat interaktif</div>
+    </div></div>
+    <div class="stk a">⚡ Cek syarat cuma 1 menit</div>
+    <div class="stk b">📲 Tinggal scan QR</div>
+  </header>
+
+
+  <main class="body">
+    <h2>Mau urus apa? <small>Pilih, langsung tahu syaratnya</small></h2>
+    <div class="mau">
+      <div class="c1"><em>🆕</em><b>SIM Baru</b><span>Syarat &amp; urutan ujian</span></div>
+      <div class="c2"><em>🔄</em><b>Perpanjangan</b><span>Satpas, Bus, SINAR</span></div>
+      <div class="c3"><em>⬆️</em><b>Peningkatan</b><span>Naik golongan</span></div>
+      <div class="c4"><em>🔍</em><b>Hilang / Rusak</b><span>Cara mengganti</span></div>
+      <div class="c5"><em>🌐</em><b>Internasional</b><span>Termasuk WNA</span></div>
+      <div class="c6"><em>♿</em><b>Disabilitas</b><span>Layanan SIBABA</span></div>
+    </div>
+
+    <div class="two">
+      <div class="box cek">
+        <h3><i>🗓️</i>Cek sebelum berangkat</h3>
+        <div class="row"><i>🚌</i><div><b>Bus SIM Keliling hari ini</b><span>Lokasi, jam &amp; petunjuk arah</span></div></div>
+        <div class="row"><i>🕗</i><div><b>Jam buka &amp; hari lengang</b><span>Perkiraan keramaian antrean</span></div></div>
+        <div class="row"><i>🧮</i><div><b>Kalkulator biaya PNBP</b><span>Tahu tarif resmi sebelum datang</span></div></div>
+        <div class="row"><i>✅</i><div><b>Checklist berkas</b><span>Tidak bolak-balik karena kurang</span></div></div>
+      </div>
+      <div class="box lat">
+        <h3><i>🏁</i>Latihan biar lulus</h3>
+        <div class="row"><i>📝</i><div><b>Simulasi ujian teori E-AVIS</b><span>Soal bergaya ujian asli</span></div></div>
+        <div class="row"><i>🚗</i><div><b>Uji Praktik SIM A <span class="new">BARU</span></b><span>Jalur sempit, slalom, parkir, tanjakan</span></div></div>
+        <div class="row"><i>🏍️</i><div><b>Uji Sirkuit S (SIM C)</b><span>Coba sendiri, lulus atau gagal?</span></div></div>
+        <div class="row"><i>🚦</i><div><b>Galeri &amp; kuis rambu</b><span>Rambu, marka &amp; lampu lalu lintas</span></div></div>
+      </div>
+    </div>
+
+    <section class="cta">
+      <div class="qr"><img src="QR-Buku-SIM-Satpas-Banyuwangi.svg" alt="Kode QR Buku Digital SIM"><span>SCAN DI SINI</span></div>
+      <div>
+        <h3>Buka sekarang,<br><em>gratis selamanya.</em></h3>
+        <div class="steps">
+          <div><b>1</b>Buka kamera HP</div>
+          <div><b>2</b>Arahkan ke kode QR</div>
+          <div><b>3</b>Ketuk tautan yang muncul</div>
+        </div>
+        <div class="url">satpasbwi-sim.github.io/bukusimbwi</div>
+      </div>
+    </section>
+
+    <div class="calo">
+      <div class="x">🚫 STOP<br>CALO</div>
+      <p>Urus SIM <b>sendiri</b>, bayar <b>hanya sesuai PNBP</b> lewat loket resmi. Ada pungli atau calo? Laporkan ke WhatsApp <b>0852-3390-0100</b>.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span>Instagram @satpassim_banyuwangi</span>
+  </footer>
+  <div class="stripe"></div>
+</div>
+</body>
+</html>
