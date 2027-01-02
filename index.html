@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="versi-buku" content="202701020435">
+<meta name="versi-buku" content="202701021622">
 <!-- Pengaman: halaman hanya boleh memuat/mengirim data ke sumber yang tercantum di sini -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://satpasbwi.goatcounter.com; connect-src 'self' https://satpasbwi.goatcounter.com https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.googleusercontent.com; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>Buku Digital SIM Banyuwangi</title>
@@ -1489,19 +1489,19 @@ if (location.hash.length > 1 && !/^#sampul$/i.test(location.hash)) document.docu
     <h3>Denah alur layanan, lantai 1</h3>
     <div class="widget" id="alur"><span class="wt">Interaktif</span>
       <h4>Ke ruangan mana saya harus pergi?</h4>
-      <p class="small muted" style="margin-top:-4px">Pilih jenis permohonan, lalu tekan <b>Berikutnya</b> atau <b>▶ Putar alur</b>. Garis kuning menunjukkan rute lewat koridor. Pintu masuk ada di bagian bawah denah. Hanya lantai 1 (area publik) yang ditampilkan.</p>
+      <p class="small muted" style="margin-top:-4px">Pilih jenis permohonan, lalu tekan <b>Berikutnya</b> atau <b>▶ Putar alur</b>. Garis kuning menunjukkan rute lewat koridor. Pintu masuk ada di bagian bawah denah, pintu keluar di kiri atas. Hanya lantai 1 (area publik) yang ditampilkan.</p>
       <div class="ctrl" style="margin:0 0 10px">
         <label for="jenis" class="small" style="font-weight:700">Jenis permohonan:</label>
         <select id="jenis">
           <option value="baru">SIM Baru / Peningkatan (A–H)</option>
-          <option value="panjang">Perpanjangan (A–G–B–H)</option>
+          <option value="panjang">Perpanjangan (A–B–G–B–C–H)</option>
         </select>
         <button class="btn sm ghost" id="fasBtn" type="button" aria-pressed="false">Tampilkan fasilitas</button>
       </div>
       <div class="dflow">
         <div>
           <div class="vw" id="denahFrame">
-            <img src="img/denah-lantai-1.webp" alt="Denah lantai 1 Satpas Polresta Banyuwangi" width="1400" height="1180" loading="lazy" decoding="async">
+            <img src="img/denah-lantai-1-v2.webp" alt="Denah lantai 1 Satpas Polresta Banyuwangi: letak ruangan, loket, pintu masuk, dan pintu keluar" width="1800" height="1056" loading="lazy" decoding="async">
             <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="route" d="" vector-effect="non-scaling-stroke"/></svg>
           </div>
           <div class="vinfo" id="alurInfo" aria-live="polite"></div>
@@ -1514,7 +1514,7 @@ if (location.hash.length > 1 && !/^#sampul$/i.test(location.hash)) document.docu
         </div>
         <ol class="dsteps" id="dsteps"></ol>
       </div>
-      <p class="small muted" style="margin:10px 0 0">Denah digambar dari model 3D gedung Satpas. Tata letak ruangan dapat berubah; ikuti papan petunjuk dan arahan petugas di lokasi.</p>
+      <p class="small muted" style="margin:10px 0 0">Denah dan urutan langkah mengikuti video alur penerbitan SIM Satpas Polresta Banyuwangi. Tata letak ruangan dapat berubah; ikuti papan petunjuk dan arahan petugas di lokasi.</p>
     </div>
 
     <h3>SOP rinci per tahap</h3>
@@ -1848,6 +1848,7 @@ if (location.hash.length > 1 && !/^#sampul$/i.test(location.hash)) document.docu
     <h3>Prosedur permohonan</h3>
     <div class="flow">
       <div class="f"><span class="n">A</span><b>Mengambil formulir SIM</b></div>
+      <div class="f"><span class="n">📝</span><b>Pendaftaran</b><small>Loket Pendaftaran</small></div>
       <div class="f"><span class="n">B</span><b>Registrasi data pemohon</b></div>
       <div class="f"><span class="n">C</span><b>Identifikasi &amp; foto</b></div>
       <div class="f"><span class="n">D</span><b>Pencerahan / edukasi</b></div>
@@ -1855,6 +1856,7 @@ if (location.hash.length > 1 && !/^#sampul$/i.test(location.hash)) document.docu
       <div class="f"><span class="n">F</span><b>Ujian praktik</b></div>
       <div class="f"><span class="n">G</span><b>Bayar PNBP di loket BRI</b><small>Setelah lulus ujian teori &amp; praktik</small></div>
       <div class="f"><span class="n">H</span><b>Produksi cetak SIM</b></div>
+      <div class="f"><span class="n">★</span><b>Isi survei kepuasan</b><small>Dekat pintu keluar</small></div>
     </div>
     <div class="note"><b>Ujian teori &amp; praktik</b>Ujian teori memakai <b>E-AVIS</b> (3 tahap, 65 soal, 50 menit, nilai lulus ≥ 70). <a href="#b5-1" data-go="b5-1">Tahapan &amp; latihan ujian teori (B.12) →</a> · <a href="#b5-3" data-go="b5-3">Persiapan ujian praktik (B.13) →</a></div>
     <h3>Biaya / tarif SIM baru</h3>
@@ -1892,7 +1894,7 @@ if (location.hash.length > 1 && !/^#sampul$/i.test(location.hash)) document.docu
         <li>Tarif PNBP: SIM A/B <b>Rp80.000</b> · SIM C <b>Rp75.000</b> · SIM D <b>Rp30.000</b>.</li>
       </ul>
       <p class="small" style="margin:8px 0 4px"><b>Langkah inti</b></p>
-      <ol class="small" style="margin:0;padding-left:20px"><li>Ambil formulir di Meja Informasi (A)</li><li>Bayar PNBP di loket BRI (G), simpan bukti</li><li>Registrasi, identifikasi &amp; foto (B)</li><li>Cetak SIM (H)</li></ol>
+      <ol class="small" style="margin:0;padding-left:20px"><li>Ambil formulir di Loket Informasi (A)</li><li>Daftar di Loket Pendaftaran (B)</li><li>Bayar PNBP di loket BRI (G), simpan bukti</li><li>Registrasi (B), lalu identifikasi &amp; foto (C)</li><li>Cetak SIM (H)</li><li>Isi survei kepuasan di dekat pintu keluar</li></ol>
       <p class="small" style="margin:8px 0 4px"><b>Perlu diingat</b></p>
       <ul class="clean small">
         <li>Perpanjang <b>sebelum</b> masa berlaku habis. SIM yang sudah lewat harus dibuat <b>SIM baru</b> (kecuali Keadaan Kahar).</li>
@@ -1917,12 +1919,15 @@ if (location.hash.length > 1 && !/^#sampul$/i.test(location.hash)) document.docu
     <div class="note"><b>Tes kesehatan &amp; psikologi</b>Tersedia di <b>depan Satpas Polresta Banyuwangi</b>, jam buka sama dengan Satpas (Senin–Sabtu 08.00–13.00 WIB). Biayanya berbeda di tiap wilayah dan tidak termasuk PNBP. <a href="#b9" data-go="b9">Selengkapnya (C.3) →</a></div>
     <h3>Prosedur permohonan</h3>
     <div class="flow">
-      <div class="f"><span class="n">A</span><b>Mengambil formulir SIM</b><small>Meja Informasi</small></div>
+      <div class="f"><span class="n">A</span><b>Mengambil formulir SIM</b><small>Loket Informasi</small></div>
+      <div class="f"><span class="n">B</span><b>Pendaftaran</b><small>Loket Pendaftaran</small></div>
       <div class="f"><span class="n">G</span><b>Bayar PNBP di loket BRI</b><small>Simpan bukti bayar</small></div>
-      <div class="f"><span class="n">B</span><b>Registrasi data, identifikasi &amp; foto</b><small>Ruang Registrasi &amp; Identifikasi</small></div>
+      <div class="f"><span class="n">B</span><b>Registrasi data pemohon</b><small>Ruang Registrasi</small></div>
+      <div class="f"><span class="n">C</span><b>Identifikasi &amp; foto</b><small>Ruang Identifikasi</small></div>
       <div class="f"><span class="n">H</span><b>Produksi cetak SIM</b><small>Ruang Pencetakan SIM</small></div>
+      <div class="f"><span class="n">★</span><b>Isi survei kepuasan</b><small>Dekat pintu keluar</small></div>
     </div>
-    <p class="small muted" style="margin-top:-6px">Huruf mengikuti penanda ruangan pada denah lantai 1, sama dengan prosedur SIM baru (B.8): A Informasi, B Registrasi, G Loket BRI, H Pencetakan. Pada perpanjangan, loket BRI (G) didatangi lebih dulu, dan identifikasi &amp; foto dilakukan bersama registrasi. Dari ruang B ke ruang H, ikuti koridor tengah melewati Ruang Pencerahan (D) dan area F, lalu belok ke koridor belakang. <a href="#alur" data-go="a2" data-alur="panjang">Lihat rute di denah alur A.2 →</a></p>
+    <p class="small muted" style="margin-top:-6px">Huruf mengikuti penanda ruangan pada denah lantai 1, sama dengan prosedur SIM baru (B.8): A Informasi, B Registrasi, C Identifikasi, G Loket BRI, H Pencetakan. Pada perpanjangan, huruf B juga dipakai untuk Loket Pendaftaran, dan PNBP dibayar di loket BRI (G) sebelum registrasi. Dari ruang C ke ruang H, ikuti koridor tengah ke kanan, naik, lalu belok kiri menyusuri koridor belakang. <a href="#alur" data-go="a2" data-alur="panjang">Lihat rute di denah alur A.2 →</a></p>
     <h3>Biaya / tarif perpanjangan</h3>
     <div class="tw fit"><table><thead><tr><th>Golongan</th><th class="num">Tarif PNBP</th></tr></thead><tbody>
       <tr><td>SIM A, A Umum, BI, BI Umum, BII, BII Umum</td><td class="num">Rp80.000</td></tr>
@@ -2021,6 +2026,7 @@ if (location.hash.length > 1 && !/^#sampul$/i.test(location.hash)) document.docu
     <h3>Prosedur permohonan</h3>
     <div class="flow">
       <div class="f"><span class="n">A</span><b>Mengambil formulir SIM</b></div>
+      <div class="f"><span class="n">📝</span><b>Pendaftaran</b><small>Loket Pendaftaran</small></div>
       <div class="f"><span class="n">B</span><b>Registrasi data pemohon</b></div>
       <div class="f"><span class="n">C</span><b>Identifikasi &amp; foto</b></div>
       <div class="f"><span class="n">D</span><b>Pencerahan / edukasi</b></div>
@@ -2028,6 +2034,7 @@ if (location.hash.length > 1 && !/^#sampul$/i.test(location.hash)) document.docu
       <div class="f"><span class="n">F</span><b>Ujian praktik</b></div>
       <div class="f"><span class="n">G</span><b>Bayar PNBP di loket BRI</b></div>
       <div class="f"><span class="n">H</span><b>Produksi cetak SIM</b></div>
+      <div class="f"><span class="n">★</span><b>Isi survei kepuasan</b><small>Dekat pintu keluar</small></div>
     </div>
     <h3>Biaya / tarif peningkatan</h3>
     <div class="tw"><table><thead><tr><th>Golongan</th><th>Syarat kepemilikan SIM sebelumnya (≥ 12 bulan)</th><th>Usia min.</th><th class="num">Tarif</th></tr></thead><tbody>
@@ -6435,48 +6442,63 @@ $$('#gedung .seg button').forEach(b => b.onclick = () => {
 
 /* ---------- A.2 denah alur layanan lantai 1 ---------- */
 (function(){
-  // posisi dalam % gambar denah-lantai-1.webp
+  // posisi dalam % gambar denah-lantai-1-v2.webp (denah, urutan, dan rute dari video alur penerbitan SIM versi 6)
   const R = {
-    masuk:{x:48.6,y:94.6,t:'Pintu masuk'}, info:{x:58.9,y:85.4,t:'Meja Informasi'},
-    reg:{x:9.4,y:80.0,t:'Ruang Registrasi'}, ident:{x:9.4,y:46.8,t:'Ruang Identifikasi'},
-    pencerahan:{x:29.7,y:47.8,t:'Ruang Pencerahan'}, tTeori:{x:78.3,y:75.6,t:'Ruang Tunggu Uji Teori'},
-    teori:{x:80.6,y:47.1,t:'Ruang Uji Teori'}, sim1:{x:69.1,y:79.0,t:'Ruang Uji Keterampilan (simulator) 1'},
-    sim2:{x:88.3,y:79.0,t:'Ruang Uji Keterampilan (simulator) 2'}, tPraktik:{x:80.0,y:21.0,t:'Ruang Tunggu Uji Praktik'},
-    lapangan:{x:94.3,y:64.1,t:'Pintu ke lapangan uji praktik'}, bank:{x:58.9,y:79.1,t:'Loket Bank BRI'},
-    cetak:{x:14.9,y:13.2,t:'Ruang Pencetakan SIM'}, tCetak:{x:32.9,y:14.9,t:'Ruang tunggu cetak SIM'}
+    masuk:{x:49.0,y:87.7,t:'Pintu masuk'},
+    info:{x:59.3,y:83.5,t:'Loket Informasi'},
+    daftar:{x:52.1,y:75.5,t:'Loket Pendaftaran'},
+    bank:{x:59.3,y:67.5,t:'Loket Bank BRI'},
+    reg:{x:15.3,y:75.9,t:'Ruang Registrasi'},
+    ident:{x:15.3,y:44.8,t:'Ruang Identifikasi'},
+    pencerahan:{x:31.9,y:46.1,t:'Ruang Pencerahan'},
+    tTeori:{x:79.3,y:75.9,t:'Ruang Tunggu Uji Teori'},
+    teori:{x:78.0,y:46.1,t:'Ruang Uji Teori'},
+    tPraktik:{x:80.7,y:17.5,t:'Ruang Tunggu Uji Praktik'},
+    lapangan:{x:95.3,y:53.2,t:'Pintu ke lapangan uji praktik'},
+    cetak:{x:17.7,y:11.6,t:'Ruang Pencetakan SIM'},
+    tCetak:{x:36.0,y:15.4,t:'Ruang tunggu cetak SIM'},
+    survei:{x:12.7,y:30.9,t:'Pokja Survei, dekat pintu keluar'}
   };
   const FAS = [
-    {x:37.1,y:74.9,i:'🪑',t:'Ruang tunggu utama'}, {x:22.0,y:73.6,i:'🤱',t:'Ruang laktasi (ibu menyusui)'},
-    {x:22.0,y:83.7,i:'🧸',t:'Ruang bermain anak'}, {x:48.6,y:48.5,i:'🚻',t:'Toilet'}, {x:57.1,y:19.0,i:'🪑',t:'Ruang tunggu'}
+    {x:40.0,y:73.4,i:'🪑',t:'Ruang tunggu utama'},
+    {x:26.5,y:70.5,i:'🤱',t:'Ruang laktasi (ibu menyusui)'},
+    {x:26.5,y:81.0,i:'🧸',t:'Ruang bermain anak'},
+    {x:51.3,y:44.8,i:'🚻',t:'Toilet'},
+    {x:58.7,y:14.5,i:'🪑',t:'Ruang tunggu'}
   ];
   const VIA = {
-    reg:[[55,64],[11.7,64]], ident:[[11.7,64],[11.7,60]], pencerahan:[[11.7,62],[25,62]],
-    teori:[[25,62],[65.7,62]], lapangan:[[65.7,62],[92,63]],
-    bankFromLapangan:[[92,64],[55,64],[55,79.1]], bankFromReg:[[11.7,64],[55,64],[55,79.1]],
-    // ke Ruang Cetak (H): kembali melewati area F (pintu lapangan), lalu pola huruf L: naik di sisi kanan, belok kiri menyusuri koridor belakang
-    cetakViaF:[[55,79.1],[55,64],[94.3,64.1],[94.3,31],[19.4,31]],
-    // perpanjangan: A → G (loket BRI) → B, lalu melewati D dan F (pola huruf L) ke H
-    regFromBank:[[55,79.1],[55,64],[11.7,64]],
-    cetakFromReg:[[11.7,64],[29.7,64],[94.3,64.1],[94.3,31],[19.4,31]]
+    reg:[[55.3,61.0],[17.1,61.0]], ident:[[17.1,61.0],[17.1,55.7]], pencerahan:[[17.1,55.7],[17.1,61.0],[29.3,61.0],[29.3,55.7]],
+    teori:[[29.3,55.7],[29.3,61.0],[67.3,61.0],[67.3,55.7]], tPraktik:[[67.3,55.7],[67.3,61.0],[94.3,61.0],[94.3,29.8],[80.3,29.8],[80.3,23.0]],
+    bankFromPraktik:[[80.3,23.0],[80.3,29.8],[94.3,29.8],[94.3,61.0],[59.3,61.0]],
+    // ke Ruang Cetak (H): koridor tengah ke kanan, naik di sisi kanan, lalu belok kiri menyusuri koridor belakang
+    cetakFromBank:[[59.3,61.0],[94.3,61.0],[94.3,29.8],[23.0,29.8],[23.0,23.0]], cetakFromIdent:[[17.1,55.7],[17.1,61.0],[94.3,61.0],[94.3,29.8],[23.0,29.8],[23.0,23.0]],
+    survei:[[23.0,23.0],[23.0,29.8]]
   };
+  const MASUK = {at:'masuk', n:'⌂', h:'Masuk gedung', d:'Masuk lewat pintu utama di bawah kanopi. Jalur ramp tersedia untuk pengguna kursi roda.'};
+  const SURVEI = {at:'survei', n:'★', via:VIA.survei, h:'Isi survei kepuasan', d:'SIM sudah di tangan? Petugas akan meminta Anda mengisi survei kepuasan di dekat pintu keluar. Pindai kode QR dengan ponsel, lalu beri penilaian.'};
   const FLOWS = {
     baru: [
-      {at:'masuk', h:'Masuk gedung', d:'Masuk lewat pintu utama di bawah kanopi. Jalur ramp tersedia untuk pengguna kursi roda.'},
-      {at:'info', L:'A', h:'Mengambil formulir SIM', d:'Datangi meja Informasi untuk mengambil formulir dan menanyakan persyaratan.'},
-      {at:'reg', L:'B', h:'Registrasi data pemohon', d:'Serahkan formulir/bukti daftar online beserta dokumen; petugas memverifikasi dan memberi tanda bukti pendaftaran.'},
+      MASUK,
+      {at:'info', L:'A', h:'Mengambil formulir SIM', d:'Ambil formulir di Loket Informasi dan tanyakan persyaratannya kepada petugas.'},
+      {at:'daftar', n:'📝', h:'Pendaftaran', d:'Serahkan formulir beserta berkas Anda di Loket Pendaftaran untuk didaftarkan.'},
+      {at:'reg', L:'B', h:'Registrasi data pemohon', d:'Petugas mencatat dan memverifikasi data Anda. Setelah itu Anda menerima tanda bukti registrasi.'},
       {at:'ident', L:'C', h:'Identifikasi & foto', d:'Pengambilan foto, sidik jari, dan tanda tangan elektronik (biometrik).'},
-      {at:'pencerahan', L:'D', h:'Pencerahan / edukasi', d:'Materi peraturan lalu lintas, teknik dasar kendaraan, dan tata cara berlalu lintas.'},
+      {at:'pencerahan', L:'D', h:'Pencerahan / edukasi', d:'Materi peraturan lalu lintas, teknik dasar kendaraan, dan tata cara berkendara yang aman.'},
       {at:'teori', also:['tTeori'], L:'E', h:'Ujian teori', d:'Tunggu panggilan di Ruang Tunggu Uji Teori, lalu ujian E-AVIS di Ruang Uji Teori. Lulus bila nilai ≥ 70.'},
-      {at:'lapangan', also:['sim1','sim2','tPraktik'], L:'F', h:'Ujian praktik', d:'Uji keterampilan di ruang simulator, tunggu giliran di Ruang Tunggu Uji Praktik, lalu keluar ke lapangan uji praktik (lihat B.13).'},
-      {at:'bank', via:VIA.bankFromLapangan, L:'G', h:'Bayar PNBP di loket BRI', d:'Dilakukan setelah lulus ujian teori dan praktik. Pembayaran PNBP hanya di loket BRI/BRIVA; simpan bukti bayar.'},
-      {at:'cetak', also:['tCetak'], via:VIA.cetakViaF, L:'H', h:'Produksi cetak SIM', d:'Dari loket BRI, kembali melewati area F, lalu naik dan belok kiri menyusuri koridor belakang (pola huruf L) ke Ruang Pencetakan SIM. Tunggu panggilan, lalu SIM dicetak dan diserahkan.'}
+      {at:'tPraktik', also:['lapangan'], L:'F', h:'Ujian praktik', d:'Tunggu giliran di Ruang Tunggu Uji Praktik, lalu langsung praktik tahap I di lapangan uji. Setelah lulus, lanjut praktik tahap II di ruas jalan tertentu (lihat B.13).'},
+      {at:'bank', via:VIA.bankFromPraktik, L:'G', h:'Bayar PNBP di loket BRI', d:'Dilakukan setelah lulus ujian teori serta praktik tahap I dan II. Pembayaran PNBP hanya di loket BRI/BRIVA (SIM A Rp120.000, SIM C Rp100.000); simpan bukti bayar.'},
+      {at:'cetak', also:['tCetak'], via:VIA.cetakFromBank, L:'H', h:'Produksi cetak SIM', d:'Dari loket BRI, ikuti koridor tengah ke kanan, naik, lalu belok kiri menyusuri koridor belakang ke Ruang Pencetakan SIM. Tunggu panggilan, lalu SIM dicetak dan diserahkan.'},
+      SURVEI
     ],
     panjang: [
-      {at:'masuk', h:'Masuk gedung', d:'Masuk lewat pintu utama di bawah kanopi. Jalur ramp tersedia untuk pengguna kursi roda.'},
-      {at:'info', L:'A', h:'Mengambil formulir SIM', d:'Datangi meja Informasi untuk mengambil formulir. Bawa SIM lama.'},
-      {at:'bank', L:'G', h:'Bayar PNBP di loket BRI', d:'Pembayaran PNBP hanya di loket BRI/BRIVA (SIM A Rp80.000, SIM C Rp75.000); simpan bukti bayar.'},
-      {at:'reg', also:['ident'], via:VIA.regFromBank, L:'B', h:'Registrasi data, identifikasi & foto', d:'Serahkan formulir, SIM lama, dan bukti bayar di Ruang Registrasi, lalu foto, sidik jari, dan tanda tangan di Ruang Identifikasi.'},
-      {at:'cetak', also:['tCetak'], pass:[['pencerahan', 'D'], ['lapangan', 'F']], via:VIA.cetakFromReg, L:'H', h:'Produksi cetak SIM', d:'Menyusuri koridor tengah melewati Ruang Pencerahan (D) dan area F, lalu naik dan belok kiri di koridor belakang (pola huruf L) ke Ruang Pencetakan SIM. Tunggu panggilan, lalu SIM dicetak dan diserahkan.'}
+      MASUK,
+      {at:'info', L:'A', h:'Mengambil formulir SIM', d:'Ambil formulir di loket A (Loket Informasi). Jangan lupa membawa SIM lama.'},
+      {at:'daftar', L:'B', h:'Pendaftaran', d:'Serahkan formulir, SIM lama, dan berkas Anda di loket B (Loket Pendaftaran).'},
+      {at:'bank', L:'G', h:'Bayar PNBP di loket BRI', d:'Bayar PNBP SIM di loket G (Loket Bank BRI) atau BRIVA (SIM A Rp80.000, SIM C Rp75.000); simpan bukti bayar.'},
+      {at:'reg', via:[[59.3,61.0],[17.1,61.0]], L:'B', h:'Registrasi data pemohon', d:'Registrasi di loket B (Ruang Registrasi); petugas mencatat dan memverifikasi data Anda.'},
+      {at:'ident', L:'C', h:'Identifikasi & foto', d:'Foto, sidik jari, dan tanda tangan elektronik di loket C (Ruang Identifikasi).'},
+      {at:'cetak', also:['tCetak'], via:VIA.cetakFromIdent, L:'H', h:'Produksi cetak SIM', d:'Ikuti koridor tengah ke kanan, naik, lalu belok kiri menyusuri koridor belakang ke loket H (Ruang Pencetakan SIM). Tunggu panggilan, lalu SIM dicetak dan diserahkan.'},
+      SURVEI
     ]
   };
   const frame = $('#denahFrame'), stepsEl = $('#dsteps'), infoEl = $('#alurInfo'), routeEl = $('#route');
@@ -6491,12 +6513,11 @@ $$('#gedung .seg button').forEach(b => b.onclick = () => {
     stepsEl.innerHTML = '';
     flow.forEach((s, i) => {
       const r = R[s.at];
-      s.pin = pin('', r.x, r.y, r.t, i === 0 ? '⌂' : s.L);
+      s.pin = pin('', r.x, r.y, r.t, s.L || s.n);
       s.pin.onclick = () => { stop(); show(i); };
-      s.subs = (s.also || []).map(k => { const b = pin('sub', R[k].x, R[k].y, R[k].t, s.L); b.onclick = () => { stop(); show(i); }; return b; })
-        .concat((s.pass || []).map(([k, t]) => { const b = pin('sub', R[k].x, R[k].y, 'Dilewati: ' + R[k].t, t); b.onclick = () => { stop(); show(i); }; return b; }));
+      s.subs = (s.also || []).map(k => { const b = pin('sub', R[k].x, R[k].y, R[k].t, s.L || s.n); b.onclick = () => { stop(); show(i); }; return b; });
       const li = document.createElement('li');
-      li.innerHTML = `<button type="button"><span class="n">${i === 0 ? '⌂' : s.L}</span><span><b>${s.h}</b><small>${[s.at, ...(s.also || [])].map(k => R[k].t).join(' · ')}</small></span></button>`;
+      li.innerHTML = `<button type="button"><span class="n">${s.L || s.n}</span><span><b>${s.h}</b><small>${[s.at, ...(s.also || [])].map(k => R[k].t).join(' · ')}</small></span></button>`;
       li.firstChild.onclick = () => { stop(); show(i); };
       s.li = li.firstChild; stepsEl.appendChild(li);
     });
@@ -6515,7 +6536,7 @@ $$('#gedung .seg button').forEach(b => b.onclick = () => {
     const pts = flow.slice(0, at + 1).flatMap((s, j) => [...(j ? (s.via || VIA[s.at] || []) : []), [R[s.at].x, R[s.at].y]]);
     routeEl.setAttribute('d', pts.map((p, j) => (j ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' '));
     const s = flow[at];
-    infoEl.innerHTML = `<h4>${at === 0 ? '⌂ Mulai' : 'Langkah ' + s.L} · ${s.h}</h4><p>${s.d}</p><span class="src">📍 ${[s.at, ...(s.also || [])].map(k => R[k].t).join(' · ')}</span>`;
+    infoEl.innerHTML = `<h4>${s.L ? 'Langkah ' + s.L + ' ·' : s.n + (at ? '' : ' Mulai ·')} ${s.h}</h4><p>${s.d}</p><span class="src">📍 ${[s.at, ...(s.also || [])].map(k => R[k].t).join(' · ')}</span>`;
     $('#alurPrev').disabled = at === 0;
     $('#alurNext').disabled = at === flow.length - 1;
   }
